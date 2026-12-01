@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#0f172a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Ma séance">
+<meta name="application-name" content="Ma séance">
+<title>Ma séance de sport</title>
+<style>
+:root{--bg:#0f172a;--card:#1e293b;--card2:#273449;--tx:#f1f5f9;--mu:#94a3b8;--ac:#38bdf8;--ok:#22c55e;--wa:#f59e0b;--bad:#ef4444;--pu:#a78bfa;--bd:#334155}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+html,body{overscroll-behavior:none;-webkit-touch-callout:none}
+body{-webkit-user-select:none;user-select:none}
+input,textarea,select{-webkit-user-select:text;user-select:text;font-size:16px}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%}
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+button,input,select{font:inherit;color:inherit}
+#app{max-width:720px;margin:0 auto;padding:12px 12px 92px}
+h1{font-size:1.25rem;margin:6px 0 10px}h2{font-size:1.05rem;margin:0 0 8px}
+.tabs{display:flex;gap:6px;overflow-x:auto;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:5}
+.tab{flex:1 0 auto;padding:11px 6px;font-size:.78rem;white-space:nowrap;border-radius:12px;background:var(--card);border:0;text-align:center;font-weight:600;color:var(--mu)}
+.tab.on{background:var(--ac);color:#06293a}
+.card{background:var(--card);border-radius:14px;padding:12px;margin:10px 0}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label.f{display:block;font-size:.8rem;color:var(--mu);margin-bottom:4px}
+select,input[type=number],input[type=text]{width:100%;background:var(--card2);border:1px solid var(--bd);border-radius:10px;padding:10px;min-height:44px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{padding:9px 12px;border-radius:999px;background:var(--card2);border:1px solid var(--bd);color:var(--mu);font-weight:600}
+.chip.on{background:var(--ac);color:#06293a;border-color:var(--ac)}
+.btn{display:block;width:100%;padding:14px;border:0;border-radius:12px;background:var(--ac);color:#06293a;font-weight:700;font-size:1.05rem}
+.btn.sec{background:var(--card2);color:var(--tx)}.btn.ok{background:var(--ok);color:#052e16}.btn.bad{background:var(--bad);color:#fff}
+.btn.sm{display:inline-block;width:auto;padding:8px 12px;font-size:.9rem}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 30%);z-index:6}
+.bar .in{max-width:720px;margin:0 auto;display:flex;gap:8px}
+.sum{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0}
+.pill{background:var(--card2);border-radius:999px;padding:6px 12px;font-size:.85rem}
+.srow{border-left:5px solid var(--bd);padding:8px 10px;margin:8px 0;background:var(--card);border-radius:10px}
+.srow.warm{border-color:var(--pu)}.srow.Cardio{border-color:#fb923c}.srow.Haut{border-color:#60a5fa}.srow.Bas{border-color:#facc15}.srow.Abdos{border-color:#4ade80}.srow.Circuit{border-color:#f472b6}.srow.cool{border-color:#2dd4bf}
+.srow .h{display:flex;justify-content:space-between;color:var(--mu);font-size:.8rem}
+.ex{display:flex;align-items:center;gap:6px;margin-top:4px}.ex .n{flex:1;font-weight:600}.ex small{color:var(--mu);font-weight:400}
+.ib{background:var(--card2);border:0;border-radius:8px;min-width:38px;height:38px}
+.warnb{color:var(--bad);font-size:.8rem}
+.mat{display:grid;grid-template-columns:1fr auto 70px;gap:8px;align-items:center;margin:6px 0}
+.sw{width:50px;height:30px;border-radius:15px;background:var(--card2);border:1px solid var(--bd);position:relative}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--mu);transition:.2s}
+.sw.on{background:var(--ok)}.sw.on::after{left:23px;background:#fff}
+.gcard{background:var(--card);border-radius:12px;padding:10px 12px;margin:8px 0}
+.lv{font-size:.75rem;padding:2px 8px;border-radius:999px;color:#111}
+.lv.Simple{background:#bbf7d0}.lv.Intermédiaire{background:#fde68a}.lv.Complexe{background:#fecaca}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center;z-index:60}
+.modal .box{background:var(--card);width:100%;max-width:720px;border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));max-height:80vh;overflow:auto}
+textarea{width:100%;min-height:90px;background:var(--card2);border:1px solid var(--bd);border-radius:10px;padding:10px;color:var(--tx);font:inherit}
+.badge{font-size:.7rem;padding:2px 7px;border-radius:999px;background:var(--pu);color:#1e1b4b;margin-left:4px}
+.cnt{display:flex;gap:10px;align-items:center;justify-content:center;margin-top:10px}.cnt button{border:0;border-radius:14px;background:rgba(255,255,255,.22);color:#fff;font-weight:800;padding:14px 18px;font-size:1.1rem}.cnt .big{font-size:1.6rem;padding:16px 26px}.stars{display:flex;gap:8px;justify-content:center;margin:10px 0}.stars button{font-size:1.8rem;background:none;border:0;opacity:.45}.stars button.on{opacity:1}
+.fold{display:flex;flex:1;justify-content:space-between;align-items:center;background:none;border:0;color:var(--tx);font-weight:700;font-size:1.05rem;padding:2px 0;text-align:left;min-height:34px}.fold small{color:var(--mu);font-weight:400;font-size:.8rem}
+.rc{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--bd)}.rc:first-of-type{border-top:0}
+.dot{width:10px;height:10px;border-radius:50%;flex:none;background:var(--bd)}.dot.Cardio{background:#fb923c}.dot.Haut{background:#60a5fa}.dot.Bas{background:#facc15}.dot.Abdos{background:#4ade80}.dot.Circuit{background:#f472b6}.dot.warm{background:#a78bfa}.dot.cool{background:#2dd4bf}
+.rt{flex:1;min-width:0;overflow-wrap:anywhere;font-weight:600}.mt{color:var(--mu);font-weight:400}.who{font-size:.82rem;font-weight:700;margin-top:2px}.rt small{color:var(--mu);font-weight:400}.rd{color:var(--mu);white-space:nowrap;font-size:.85rem;flex:none}.rn{font-size:.82rem;margin-top:6px}.rh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px}.num{color:var(--mu);margin-right:8px;font-weight:400}
+.wh{text-align:center;flex:1;min-width:0}.whl{font-size:.7rem;color:var(--mu);margin-bottom:4px;line-height:1.1;min-height:2.2em;display:flex;align-items:flex-end;justify-content:center}
+.whw{position:relative;height:132px;background:var(--card2);border-radius:12px;overflow:hidden}
+.whs{height:132px;overflow-y:scroll;scroll-snap-type:y mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior:contain}.whs::-webkit-scrollbar{display:none}
+.whi{height:44px;line-height:44px;text-align:center;scroll-snap-align:center;font-size:1.05rem;color:var(--mu)}.whi.on{color:var(--tx);font-weight:800;font-size:1.3rem}.whp{height:44px}
+.whm{position:absolute;left:4px;right:4px;top:44px;height:44px;border-top:2px solid var(--ac);border-bottom:2px solid var(--ac);pointer-events:none}
+.wrow{display:flex;gap:8px;margin-top:12px}
+.swr{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px}
+.act{display:flex;gap:5px;flex:none}.mb{background:var(--card2);border:0;border-radius:8px;min-width:34px;height:34px;font-size:.95rem;padding:0}
+.ds{font-size:.88rem;color:var(--mu);margin:0 0 8px 20px;line-height:1.35}
+.pkl{max-height:50vh;overflow:auto;margin-top:10px}.pkb{text-align:left;margin:6px 0;padding:10px 12px;font-size:1rem;display:block}.pkb small{display:block;font-weight:400;color:var(--mu)}
+.mu{color:var(--mu)}.hide{display:none!important}
+/* chrono */
+#run{position:fixed;top:0;left:0;width:100%;height:100%;z-index:30;display:flex;flex-direction:column;gap:6px;overflow:hidden;padding:calc(env(safe-area-inset-top) + 12px) calc(14px + env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left));background:#0b3b2e;transition:background .3s}
+#run.prep{background:#1e3a8a}#run.work{background:#14532d}#run.rest{background:#7c2d12}#run.warm{background:#4c1d95}#run.cool{background:#115e59}#run.end{background:#0f172a;overflow-y:auto}
+#run .top{display:flex;justify-content:space-between;align-items:center;flex:none;opacity:.96;font-size:.95rem}
+#run .tb{display:flex;gap:8px;align-items:center}
+.tvb{white-space:nowrap;background:rgba(255,255,255,.18);border:0;border-radius:10px;color:#fff;padding:7px 12px;font-weight:700;font-size:.95rem}.tvb.on{background:#fff;color:#0f172a}
+#run .lf{flex:none;display:block;min-width:0}
+#rPhase{font-weight:800;letter-spacing:.08em;text-align:center;margin-top:2px}
+#rTime{font-weight:800;text-align:center;line-height:1.02;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;margin:6px 0}
+.prog{height:6px;background:rgba(255,255,255,.2);border-radius:3px;overflow:hidden;margin:4px 0}.prog i{display:block;height:100%;background:#fff;width:0}
+#run .rg{flex:1;min-height:0;min-width:0;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-start}
+#run .rg>:first-child{margin-top:auto}#run .rg>:last-child{margin-bottom:auto}
+#rEx{text-align:center;font-weight:700;line-height:1.2}
+#run .pl{margin:.12em 0}#run .mt{font-weight:500;font-size:.62em;opacity:.8;white-space:nowrap}#run .lab{font-size:.5em;letter-spacing:.1em;opacity:.75;font-weight:500;margin-bottom:.2em}
+.pp{display:inline-block;padding:4px 18px;border-radius:999px;background:rgba(255,255,255,.16)}#run.multi .pp{background:var(--pcol,#334155);color:#fff}#run.multi .prog i{background:var(--pcol,#fff)}
+#run.narrow .qt{display:none}#rGlob{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#rGlob .sl{opacity:.85;margin-left:4px}
+#rEx small{display:block;font-weight:500;font-size:.55em;opacity:.85}
+.sep{border:0;border-top:3px solid rgba(255,255,255,.6);margin:10px 4px;width:auto;flex:none}
+#rNext{text-align:left;padding-left:9%;opacity:.97;line-height:1.25}
+#rNext .nl{font-size:.7em;letter-spacing:.1em;opacity:.75;margin-bottom:3px}
+#rNext .nx{font-weight:600;margin:5px 0}
+#rNext .nx small{font-size:.7em;opacity:.85}
+#rDesc{position:absolute;left:12px;right:12px;max-height:60%;overflow:auto;background:rgba(0,0,0,.9);border-radius:14px;padding:14px;z-index:5;line-height:1.35}
+#run .ctl{flex:none;display:flex;gap:8px;align-items:stretch;justify-content:center}
+#run .ctl button{flex:1;min-width:0;height:46px;padding:0 6px;border:0;border-radius:12px;background:rgba(255,255,255,.18);color:#fff;font-weight:700;font-size:1.25rem;white-space:nowrap}
+#run .ctl button.wide{flex:2.4;font-size:1.05rem}#run .ctl button.txt{flex:2.6;font-size:.78rem;white-space:normal;line-height:1.1}
+#run.ls{display:grid;grid-template-columns:40% 1fr;grid-template-rows:auto 1fr auto;column-gap:3%;row-gap:6px}
+#run.ls .top{grid-column:1/3;grid-row:1}
+#run.ls .lf{grid-column:1;grid-row:2;display:flex;flex-direction:column;justify-content:center}
+#run.ls .rg{grid-column:2;grid-row:2}
+#run.ls #rEx,#run.ls #rNext{text-align:left}
+#run.ls .ctl{grid-column:1/3;grid-row:3}
+#run.multi,#run.multi.prep,#run.multi.work,#run.multi.rest,#run.multi.warm,#run.multi.cool{background:#0f172a}
+#run.rot{right:auto;bottom:auto;transform-origin:0 0}
+@media (min-width:900px){#app{max-width:980px}}
+</style></head><body>
+<div id="app"></div><div id="run" class="hide"></div><div id="modal" class="hide"></div>
+<script>
+const DATA={"cats":{"Cardio":["Jumping jack","Corde à sauter","Talon-fesse","Dead bugs","Crabe main-pied","Pas du patineur","Sauts sur place","Plank jack","Burpeese","Montée de genoux","Moutain climber","Corde à sauter alternée","Double-unders (corde)","Boxer step (corde)","Criss-cross (corde)","Corde à sauter à une jambe","Burpees avec pompe","Squat jumps","Fentes sautées alternées","Sauts en étoile","Sprint sur place","Bear crawl","Shadow boxing","Sauts de grenouille","Tuck jumps","Ski jumps","Kettlebell swing","Snatch kettlebell","Clean kettlebell","Clean and press kettlebell","Thruster (kettlebell)","Man maker (haltère)","Snatch haltère","Sprint vélo","Sprint rameur","Shadow boxing lesté (1,5 kg)","Jumping jacks lestés (1,5 kg)"],"Bas du corps":["Fente sauté","Squat Twist","Chaise","Fente Av/Ar","Squat sumo","Fente G/D","Squat","Goblet squat (kettlebell)","Squat avec haltère","Squat avec élastique","Squat sauté","Squat bulgare","Squat pistol assisté","Fentes latérales","Fentes marchées","Fentes avec rotation","Step-up sur chaise","Soulevé de terre (kettlebell)","Soulevé de terre roumain (haltère)","Soulevé de terre unijambiste","Kettlebell swing à une main","Hip thrust","Hip thrust unilatéral","Pont fessier","Pont fessier avec élastique","Pont fessier unijambiste","Pont fessier + pull-over (1,5 kg)","Donkey kicks","Fire hydrants","Kickback fessier (élastique)","Abduction de hanche (élastique)","Marche latérale (élastique)","Clamshell (élastique)","Leg curl glissé (serviette)","Nordic curl assisté","Abduction couché sur le côté","Adduction (élastique)","Élévations de mollets","Élévations de mollets unilatérales","Élévations de mollets (haltère)","Marche sur pointes","Équilibre unipodal (demi-sphère)","Squat sur demi-sphère","Fentes sur demi-sphère","Soulevé unijambiste sur demi-sphère"],"Haut du corps":["Pompe Hindu","Pompe commando","Pompe","Burpeese","Handwalk + push-up","planche + touche epaule","Pompe Tricpes","Pikes push-up","Superman gainage","Swim superman","Planche araignée","Pompes sur poignets","Pompes diamant","Pompes larges","Pompes inclinées","Pompes déclinées","Pompes archer","Pompes avec élastique","Pompes serrées","Pompes sur demi-sphère","Développé couché au sol (haltère)","Écartés au sol (haltère)","Pull-over (haltère)","Développé avec élastique","Écartés avec élastique","Rowing penché (haltère)","Rowing unilatéral (kettlebell)","Rowing avec élastique","Tirage horizontal (élastique)","Tirage vertical (élastique)","Face pull (élastique)","Superman avec haltère","Y-T-W au sol","Good morning (haltère)","Rowing renversé (sous table)","Développé militaire (haltère)","Développé unilatéral (kettlebell)","Élévations latérales (haltère)","Élévations frontales (haltère)","Oiseau (haltère)","Arnold press","Pike push-up pieds surélevés","Rotations externes (élastique)","Upright row (kettlebell)","Bottoms-up press (kettlebell)","Shrugs (haussements d'épaules)","Curl haltère","Curl marteau","Curl concentré","Curl avec élastique","Curl kettlebell","Extension triceps (haltère)","Kickback triceps","Extension triceps (élastique)","Pushdown triceps (élastique)","Dips sur chaise","Skull crusher au sol","Curl poignet","Farmer's carry (kettlebell)","Élévations latérales (1,5 kg)","Élévations frontales (1,5 kg)","Oiseau (1,5 kg)","Rotations externes (1,5 kg)","W press (1,5 kg)","Arm circles lestés (1,5 kg)","Curl alterné (1,5 kg)","Renegade row léger (1,5 kg)"],"Abdos":["Gainage face","Gainage coté","Abdo \"bouteille\"","Abdo touche talon","Abdo groupé","Russian twist","Abdo essui-glace","Abdos ciseaux","Relevé de bassin","Roulette à abdos (à genoux)","Roulette à abdos (debout)","Roulette en diagonale","Ab wheel pike","Gainage sur demi-sphère","Planche dynamique (up-down)","Crunch","Crunch bicyclette","Crunch inversé","Relevé de jambes","Flutter kicks","V-ups","Sit-ups","Russian twist (kettlebell)","Russian twist (haltère)","Bird dog","Hollow body hold","Pallof press (élastique)","Wood chop (élastique)","Wood chop (kettlebell)","Toe touches","Gainage avec rotation (kettlebell)","Turkish get-up","Suitcase carry","Crunch bras tendus (1,5 kg)"],"Échauffement":["Rotations de nuque","Cercles de bras avant","Cercles de bras arrière","Rotations d'épaules","Rotations du tronc","Cercles de hanches","Squats lents au poids du corps","Fentes marchées","Talons-fesses légers","Montées de genoux légères","Jumping jacks légers","Rotations de chevilles","Inchworm (marche de la chenille)","Chat-vache (mobilité du dos)","Balancements de jambes"]},"guide":{"Jumping jack":{"m":"Aucun","l":"Simple","d":"Saute en écartant jambes et bras en même temps, puis reviens pieds joints, bras le long du corps. Rythme régulier, réception souple sur l'avant des pieds."},"Corde à sauter":{"m":"Corde à sauter","l":"Simple","d":"Saute à pieds joints en faisant tourner la corde avec les poignets (coudes près du corps). Sauts bas, regard devant."},"Talon-fesse":{"m":"Aucun","l":"Simple","d":"Course sur place en ramenant les talons vers les fessiers. Buste droit, rythme rapide."},"Dead bugs":{"m":"Aucun","l":"Simple","d":"Sur le dos, bras tendus au plafond, genoux à 90°. Étends le bras et la jambe opposés sans décoller le bas du dos du sol, puis alterne."},"Crabe main-pied":{"m":"Aucun","l":"Intermédiaire","d":"En position de crabe (assis, mains derrière toi, bassin décollé), avance en déplaçant main et pied opposés. Bassin haut, épaules ouvertes."},"Pas du patineur":{"m":"Aucun","l":"Simple","d":"Grands sauts latéraux d'un pied sur l'autre, jambe arrière croisée derrière, buste légèrement penché, bras qui balancent."},"Sauts sur place":{"m":"Aucun","l":"Simple","d":"Petits sauts verticaux sur place, genoux souples, sur l'avant des pieds."},"Plank jack":{"m":"Aucun","l":"Intermédiaire","d":"En planche sur les mains (ou avant-bras), saute en écartant puis en resserrant les pieds comme un jumping jack. Bassin stable, abdos serrés."},"Burpeese":{"m":"Aucun","l":"Intermédiaire","d":"Depuis debout : accroupis-toi, pose les mains, jette les pieds en arrière (planche), reviens pieds sous les mains, puis saute bras en l'air. Plus facile : sans saut, un pied après l'autre."},"Montée de genoux":{"m":"Aucun","l":"Simple","d":"Course sur place en montant les genoux au niveau du bassin. Buste droit, bras qui accompagnent."},"Moutain climber":{"m":"Aucun","l":"Simple","d":"En planche sur les mains, ramène alternativement un genou vers la poitrine à rythme rapide. Hanches basses, dos plat."},"Corde à sauter alternée":{"m":"Corde à sauter","l":"Simple","d":"Saute en alternant pied gauche et pied droit, comme une course sur place avec la corde."},"Double-unders (corde)":{"m":"Corde à sauter","l":"Complexe","d":"Un saut = deux passages de corde. Saute un peu plus haut et fais tourner la corde plus vite avec les poignets (pas avec les bras). Entraîne-toi par séries de 3 à 5 sauts. Plus facile : sauts simples rapides."},"Boxer step (corde)":{"m":"Corde à sauter","l":"Simple","d":"Petit saut en transférant le poids d'un pied à l'autre, un pied frôle le sol à chaque passage de corde. Très peu de hauteur."},"Criss-cross (corde)":{"m":"Corde à sauter","l":"Complexe","d":"Pendant un saut, croise les bras devant toi pour passer la corde, puis décroise-les au saut suivant. Maîtrise d'abord le saut simple. Plus facile : saut simple à rythme régulier."},"Corde à sauter à une jambe":{"m":"Corde à sauter","l":"Intermédiaire","d":"Saute sur une seule jambe (alterne par séries de 10 à 20 sauts). Cheville active, hanche stable."},"Burpees avec pompe":{"m":"Aucun","l":"Intermédiaire","d":"Comme un burpee mais, en planche, fais une pompe complète avant de remonter les pieds. Corps gainé."},"Squat jumps":{"m":"Aucun","l":"Simple","d":"Squat classique puis saut vertical explosif. Réception amortie directement dans le squat suivant."},"Fentes sautées alternées":{"m":"Aucun","l":"Intermédiaire","d":"Position de fente, saute et inverse la position des jambes en l'air. Réception amortie, genou avant dans l'axe du pied."},"Sauts en étoile":{"m":"Aucun","l":"Simple","d":"Depuis accroupi, saute en projetant bras et jambes en croix (étoile), puis reviens accroupi."},"Sprint sur place":{"m":"Aucun","l":"Simple","d":"Course sur place à vitesse maximale, genoux modérément hauts, bras actifs."},"Bear crawl":{"m":"Aucun","l":"Intermédiaire","d":"À quatre pattes, genoux à quelques centimètres du sol, avance en déplaçant main et pied opposés. Dos plat, hanches basses."},"Shadow boxing":{"m":"Aucun","l":"Simple","d":"Enchaîne directs, crochets et esquives dans le vide, genoux souples, garde haute, déplacements légers."},"Sauts de grenouille":{"m":"Aucun","l":"Intermédiaire","d":"Depuis un squat profond, saute vers l'avant en tendant le corps puis reviens accroupi. Réception amortie."},"Tuck jumps":{"m":"Aucun","l":"Intermédiaire","d":"Saute en ramenant les genoux vers la poitrine, atterris doucement et enchaîne. Impact élevé : ralentis en cas de gêne aux genoux."},"Ski jumps":{"m":"Aucun","l":"Simple","d":"Pieds joints, saute latéralement d'un côté à l'autre comme un skieur, bras qui accompagnent. Rythme régulier."},"Kettlebell swing":{"m":"Kettlebell","l":"Intermédiaire","d":"Pieds largeur d'épaules, kettlebell devant toi. Charnière de hanche (fesses en arrière, dos plat), fais passer la kettlebell entre les jambes puis projette les hanches vers l'avant pour la propulser à hauteur de poitrine. Le mouvement vient des hanches, pas des bras. Erreurs : squatter, tirer avec les bras, arrondir le dos."},"Snatch kettlebell":{"m":"Kettlebell","l":"Complexe","d":"Depuis un swing, tire la kettlebell près du corps jusqu'au-dessus de la tête, bras tendu, en passant la main au-dessus de la cloche à l'arrivée. Redescends en contrôlant. Maîtrise d'abord le swing ; commence léger et alterne les bras. Plus facile : swing à deux mains."},"Clean kettlebell":{"m":"Kettlebell","l":"Complexe","d":"Depuis un swing, ramène la kettlebell sur l'avant de l'épaule (position « rack ») en gardant le coude près du corps, sans taper l'avant-bras. Redescends par la même trajectoire. Maîtrise d'abord le swing."},"Clean and press kettlebell":{"m":"Kettlebell","l":"Complexe","d":"Enchaîne un clean (kettlebell en rack à l'épaule) puis un développé vertical au-dessus de la tête en serrant abdos et fessiers. Redescends en rack puis en swing. Ne cambre pas le bas du dos."},"Thruster (kettlebell)":{"m":"Kettlebell","l":"Intermédiaire","d":"Kettlebell contre la poitrine, descends en squat profond puis remonte en poussant la charge au-dessus de la tête dans un seul mouvement fluide."},"Man maker (haltère)":{"m":"Haltère","l":"Complexe","d":"Version avec un seul haltère : en planche, une main sur le sol et l'autre sur l'haltère ; pompe, rowing de l'haltère, repose-le, saute les pieds vers les mains, puis squat et développé de l'haltère au-dessus de la tête. Change de côté à chaque série. Très complet : charge légère au début."},"Snatch haltère":{"m":"Haltère","l":"Complexe","d":"Haltère au sol entre les pieds ; en un mouvement explosif, tire-le au-dessus de la tête bras tendu en fléchissant les genoux sous la charge, puis redescends en contrôle. Alterne les bras ; règle une charge légère."},"Sprint vélo":{"m":"Vélo","l":"Simple","d":"Pédale à intensité maximale avec une résistance moyenne à forte, rythme élevé et régulier jusqu'à la fin de l'intervalle."},"Sprint rameur":{"m":"Rameur","l":"Intermédiaire","d":"Coups de rame puissants et rapides : jambes d'abord, puis buste, puis bras ; retour dans l'ordre inverse. Dos gainé, ne tire pas qu'avec les bras."},"Shadow boxing lesté (1,5 kg)":{"m":"Haltères 1,5 kg","l":"Simple","d":"Shadow boxing avec un haltère de 1,5 kg dans chaque main. Garde les mouvements contrôlés et ne verrouille pas les coudes en fin d'extension."},"Jumping jacks lestés (1,5 kg)":{"m":"Haltères 1,5 kg","l":"Simple","d":"Jumping jacks avec un haltère de 1,5 kg dans chaque main ; bras à l'horizontale ou au-dessus de la tête selon le confort."},"Fente sauté":{"m":"Aucun","l":"Intermédiaire","d":"Position de fente, saute et inverse les jambes en l'air. Réception amortie, genou avant dans l'axe du pied."},"Squat Twist":{"m":"Aucun","l":"Simple","d":"Squat, puis en remontant pivote le buste (coude vers le genou opposé levé). Alterne les côtés."},"Chaise":{"m":"Aucun","l":"Simple","d":"Dos plaqué au mur, descends jusqu'à avoir les cuisses parallèles au sol (genoux à 90°) et maintiens la position. Talons sous les genoux."},"Fente Av/Ar":{"m":"Aucun","l":"Simple","d":"Enchaîne une fente avant puis une fente arrière ; genou avant dans l'axe, buste droit."},"Squat sumo":{"m":"Aucun","l":"Simple","d":"Pieds très écartés, pointes vers l'extérieur ; descends en gardant les genoux dans l'axe des pieds et le dos droit."},"Fente G/D":{"m":"Aucun","l":"Simple","d":"Fente avant en alternant jambe gauche puis jambe droite à chaque répétition."},"Squat":{"m":"Aucun","l":"Simple","d":"Pieds largeur d'épaules, descends en repoussant les fesses en arrière jusqu'aux cuisses parallèles au sol, puis remonte. Genoux dans l'axe des orteils."},"Goblet squat (kettlebell)":{"m":"Kettlebell","l":"Simple","d":"Tiens la kettlebell contre la poitrine par les cornes ; squat profond, coudes entre les genoux, buste droit."},"Squat avec haltère":{"m":"Haltère","l":"Simple","d":"Haltère tenu contre la poitrine à deux mains ; squat en gardant le dos droit."},"Squat avec élastique":{"m":"Élastique","l":"Simple","d":"Élastique sous les pieds et tenu aux épaules (ou autour des genoux pour forcer l'ouverture) ; squat contrôlé."},"Squat sauté":{"m":"Aucun","l":"Simple","d":"Squat puis saut vertical ; réception amortie."},"Squat bulgare":{"m":"Chaise","l":"Intermédiaire","d":"Pied arrière posé sur une chaise, pied avant à environ 60 cm ; descends à la verticale puis remonte en poussant sur le talon avant. Buste droit."},"Squat pistol assisté":{"m":"Aucun","l":"Complexe","d":"Squat sur une jambe, l'autre tendue devant toi ; descends le plus bas possible en gardant le talon au sol, en t'aidant d'un appui (encadrement de porte, élastique). Progression : squat sur chaise à une jambe, puis pistol assisté."},"Fentes latérales":{"m":"Aucun","l":"Simple","d":"Grand pas sur le côté, fléchis la jambe d'appui en repoussant les fesses en arrière, jambe opposée tendue ; reviens au centre."},"Fentes marchées":{"m":"Aucun","l":"Simple","d":"Enchaîne des fentes en avançant d'un pas à chaque répétition."},"Fentes avec rotation":{"m":"Aucun","l":"Intermédiaire","d":"Fente avant puis pivote le buste du côté de la jambe avant, bras joints ; reviens face. Contrôle l'équilibre."},"Step-up sur chaise":{"m":"Chaise","l":"Simple","d":"Pose un pied sur une chaise stable, pousse sur cette jambe pour monter complètement, puis redescends en contrôle ; alterne."},"Soulevé de terre (kettlebell)":{"m":"Kettlebell","l":"Intermédiaire","d":"Kettlebell entre les pieds ; charnière de hanche, dos plat, saisis-la puis remonte en poussant le sol avec les jambes et en serrant les fessiers. Ne pas arrondir le dos."},"Soulevé de terre roumain (haltère)":{"m":"Haltère","l":"Intermédiaire","d":"Genoux légèrement fléchis, pousse les fesses en arrière en faisant glisser l'haltère le long des cuisses jusqu'à sentir les ischio-jambiers ; remonte en serrant les fessiers."},"Soulevé de terre unijambiste":{"m":"Kettlebell","l":"Intermédiaire","d":"Sur une jambe, penche le buste en avant en envoyant l'autre jambe tendue derrière toi, charge dans la main opposée ; hanches à l'horizontale ; remonte."},"Kettlebell swing à une main":{"m":"Kettlebell","l":"Complexe","d":"Même mouvement que le swing à deux mains, avec une seule main. Garde le tronc stable, sans tourner les épaules. À tenter seulement après maîtrise du swing à deux mains."},"Hip thrust":{"m":"Aucun","l":"Simple","d":"Haut du dos appuyé sur un canapé (ou dos au sol), pieds à plat ; pousse les hanches vers le haut en serrant les fessiers, tiens 1 s. Peut se charger avec une kettlebell sur les hanches."},"Hip thrust unilatéral":{"m":"Aucun","l":"Intermédiaire","d":"Même mouvement sur une seule jambe, l'autre tendue ; bassin à l'horizontale."},"Pont fessier":{"m":"Aucun","l":"Simple","d":"Sur le dos, genoux fléchis, pieds à plat ; monte le bassin jusqu'à aligner épaules-hanches-genoux, serre les fessiers puis redescends."},"Pont fessier avec élastique":{"m":"Élastique","l":"Simple","d":"Pont fessier avec un élastique autour des cuisses (au-dessus des genoux) ; garde les genoux écartés contre la résistance."},"Pont fessier unijambiste":{"m":"Aucun","l":"Intermédiaire","d":"Pont fessier sur une jambe, l'autre tendue ou genou vers la poitrine ; bassin stable."},"Pont fessier + pull-over (1,5 kg)":{"m":"Haltères 1,5 kg","l":"Simple","d":"Pont fessier en tenant les deux haltères à deux mains : en montant le bassin, amène les haltères derrière la tête (pull-over), puis reviens."},"Donkey kicks":{"m":"Aucun","l":"Simple","d":"À quatre pattes, pousse un talon vers le plafond (genou à 90°) en serrant le fessier, sans cambrer le dos."},"Fire hydrants":{"m":"Aucun","l":"Simple","d":"À quatre pattes, lève le genou sur le côté sans bouger le bassin, puis reviens."},"Kickback fessier (élastique)":{"m":"Élastique","l":"Simple","d":"À quatre pattes ou debout, élastique autour des pieds, pousse une jambe vers l'arrière en serrant le fessier."},"Abduction de hanche (élastique)":{"m":"Élastique","l":"Simple","d":"Élastique autour des cuisses ou des chevilles, écarte la jambe sur le côté en gardant le buste droit."},"Marche latérale (élastique)":{"m":"Élastique","l":"Simple","d":"Élastique autour des cuisses ou des chevilles, genoux fléchis ; fais des pas latéraux en gardant la tension."},"Clamshell (élastique)":{"m":"Élastique","l":"Simple","d":"Allongé sur le côté, genoux fléchis, élastique au-dessus des genoux ; ouvre le genou du dessus sans bouger le bassin."},"Leg curl glissé (serviette)":{"m":"Serviette","l":"Intermédiaire","d":"Sur le dos, talons sur une serviette (sol lisse), bassin levé ; fais glisser les talons loin de toi puis ramène-les en tirant avec les ischio-jambiers."},"Nordic curl assisté":{"m":"Table","l":"Complexe","d":"À genoux, chevilles bloquées sous un meuble lourd ou une table solide, descends le buste vers l'avant le plus lentement possible en gardant le corps gainé, amortis avec les mains, puis remonte en t'aidant des bras. Très intense pour les ischio-jambiers : progresse doucement."},"Abduction couché sur le côté":{"m":"Aucun","l":"Simple","d":"Allongé sur le côté, jambes tendues, lève la jambe du dessus puis redescends sans basculer le bassin."},"Adduction (élastique)":{"m":"Élastique","l":"Simple","d":"Élastique fixé à un pied de meuble solide et autour de la cheville, rapproche la jambe de l'autre contre la résistance."},"Élévations de mollets":{"m":"Aucun","l":"Simple","d":"Debout, monte sur la pointe des pieds le plus haut possible, marque une pause, redescends lentement."},"Élévations de mollets unilatérales":{"m":"Aucun","l":"Simple","d":"Même exercice sur une jambe, une main appuyée au mur pour l'équilibre."},"Élévations de mollets (haltère)":{"m":"Haltère","l":"Simple","d":"Élévations de mollets en tenant l'haltère le long du corps ou contre la poitrine."},"Marche sur pointes":{"m":"Aucun","l":"Simple","d":"Marche sur la pointe des pieds, talons hauts, abdos serrés."},"Équilibre unipodal (demi-sphère)":{"m":"Demi-sphère","l":"Simple","d":"Tiens-toi sur une jambe sur la demi-sphère (picots vers le haut), bras libres, bassin stable. Plus dur : yeux fermés."},"Squat sur demi-sphère":{"m":"Demi-sphère","l":"Intermédiaire","d":"Un ou deux pieds sur la demi-sphère, squat lent en gardant l'équilibre. Commence avec les deux pieds."},"Fentes sur demi-sphère":{"m":"Demi-sphère","l":"Complexe","d":"Un pied sur la demi-sphère, fente contrôlée. Demande beaucoup d'équilibre : place-toi près d'un mur pour te rattraper. Plus facile : fentes au sol."},"Soulevé unijambiste sur demi-sphère":{"m":"Demi-sphère; Kettlebell","l":"Complexe","d":"Soulevé de terre unijambiste avec le pied d'appui sur la demi-sphère. Réservé à qui maîtrise l'équilibre ; commence sans charge, puis ajoute la kettlebell."},"Pompe Hindu":{"m":"Aucun","l":"Complexe","d":"Départ en V inversé (hanches hautes). Plonge la poitrine près du sol en passant entre les mains, relève-toi en cambrant doucement (tête vers le haut), puis reviens par le même chemin. Mobilité d'épaules requise ; mouvement lent. Plus facile : pompe classique ou pike push-up."},"Pompe commando":{"m":"Aucun","l":"Complexe","d":"En planche sur les avant-bras, pose une main puis l'autre pour monter en position de pompe, puis redescends sur un avant-bras puis l'autre ; alterne le bras qui mène. Hanches stables, écarte les pieds pour la stabilité."},"Pompe":{"m":"Aucun","l":"Simple","d":"Mains un peu plus larges que les épaules, corps gainé ; descends la poitrine près du sol puis repousse. Plus facile : sur les genoux."},"Handwalk + push-up":{"m":"Aucun","l":"Complexe","d":"Depuis debout, penche-toi et marche avec les mains vers l'avant jusqu'à la planche, fais une pompe, puis remonte les mains vers les pieds et relève-toi. Jambes quasi tendues, abdos gainés."},"planche + touche epaule":{"m":"Aucun","l":"Simple","d":"En planche sur les mains, touche alternativement l'épaule opposée avec une main sans balancer les hanches. Écarte les pieds pour plus de stabilité."},"Pompe Tricpes":{"m":"Aucun","l":"Intermédiaire","d":"Pompe avec les mains rapprochées sous la poitrine et les coudes le long du corps pour solliciter les triceps."},"Pikes push-up":{"m":"Aucun","l":"Intermédiaire","d":"En V inversé (hanches hautes), fléchis les coudes pour amener la tête vers le sol entre les mains, puis repousse. Cible les épaules."},"Superman gainage":{"m":"Aucun","l":"Simple","d":"À plat ventre, lève simultanément bras et jambes du sol, tiens 2 s, relâche. Nuque neutre."},"Swim superman":{"m":"Aucun","l":"Simple","d":"En position superman, alterne bras gauche/jambe droite puis bras droit/jambe gauche en petits battements (comme nager)."},"Planche araignée":{"m":"Aucun","l":"Intermédiaire","d":"En planche, ramène alternativement un genou vers le coude du même côté en gardant les hanches basses."},"Pompes sur poignets":{"m":"Poignets de pompes","l":"Simple","d":"Pompe avec les mains sur les poignées (amplitude accrue). Poignets neutres, descends la poitrine entre les poignées."},"Pompes diamant":{"m":"Aucun","l":"Intermédiaire","d":"Mains rapprochées sous la poitrine, pouces et index formant un diamant ; coudes près du corps. Cible les triceps."},"Pompes larges":{"m":"Aucun","l":"Simple","d":"Mains nettement plus larges que les épaules pour solliciter davantage les pectoraux."},"Pompes inclinées":{"m":"Chaise","l":"Simple","d":"Mains sur une chaise ou un banc stable, corps en ligne. Plus facile qu'une pompe au sol."},"Pompes déclinées":{"m":"Chaise","l":"Intermédiaire","d":"Pieds sur une chaise, mains au sol ; sollicite davantage le haut des pectoraux et les épaules."},"Pompes archer":{"m":"Aucun","l":"Complexe","d":"Mains très écartées ; descends vers une main en gardant l'autre bras tendu (comme tirer à l'arc), remonte, alterne. Progression : pompes larges, puis archer avec le bras tendu posé sur une serviette."},"Pompes avec élastique":{"m":"Élastique","l":"Intermédiaire","d":"Élastique passé dans le dos et tenu sous les paumes : la résistance augmente en haut du mouvement. Vérifie l'état de l'élastique."},"Pompes serrées":{"m":"Aucun","l":"Intermédiaire","d":"Mains à largeur d'épaules ou moins, coudes près du corps ; travail des triceps."},"Pompes sur demi-sphère":{"m":"Demi-sphère","l":"Complexe","d":"Mains sur la demi-sphère (instable) : engage épaules et gainage. Commence par quelques répétitions lentes, genoux au sol si besoin."},"Développé couché au sol (haltère)":{"m":"Haltère","l":"Simple","d":"Sur le dos, genoux fléchis ; pousse l'haltère (à deux mains ou à une main) à la verticale au-dessus de la poitrine, redescends lentement jusqu'à ce que les coudes touchent le sol."},"Écartés au sol (haltère)":{"m":"Haltère","l":"Intermédiaire","d":"Sur le dos, haltère tenu d'une main bras tendu ; descends le bras sur le côté en gardant le coude légèrement fléchi jusqu'à sentir l'étirement, puis ramène. Change de bras."},"Pull-over (haltère)":{"m":"Haltère","l":"Simple","d":"Sur le dos, haltère tenu à deux mains au-dessus de la poitrine ; descends-le derrière la tête, bras presque tendus, puis ramène."},"Développé avec élastique":{"m":"Élastique","l":"Simple","d":"Élastique passé dans le dos, pousse les mains vers l'avant comme un développé couché ; tronc gainé."},"Écartés avec élastique":{"m":"Élastique","l":"Simple","d":"Élastique passé dans le dos, bras écartés ; rapproche les mains devant toi, bras légèrement fléchis."},"Rowing penché (haltère)":{"m":"Haltère","l":"Simple","d":"Buste penché, dos plat ; tire l'haltère vers la hanche en serrant les omoplates, redescends en contrôle."},"Rowing unilatéral (kettlebell)":{"m":"Kettlebell","l":"Simple","d":"Une main sur une chaise (ou sur la cuisse), dos plat ; tire la kettlebell vers la hanche."},"Rowing avec élastique":{"m":"Élastique","l":"Simple","d":"Élastique fixé devant toi ; tire vers la taille en serrant les omoplates."},"Tirage horizontal (élastique)":{"m":"Élastique","l":"Simple","d":"Assis jambes tendues, élastique autour des pieds ; tire les mains vers le bas du ventre, dos droit."},"Tirage vertical (élastique)":{"m":"Élastique","l":"Simple","d":"Élastique fixé en hauteur ; tire les coudes vers les côtés du corps comme un tirage poitrine."},"Face pull (élastique)":{"m":"Élastique","l":"Intermédiaire","d":"Élastique fixé à hauteur du visage ; tire vers le front en écartant les coudes, épaules basses. Très bon pour la posture."},"Superman avec haltère":{"m":"Haltère","l":"Intermédiaire","d":"Superman à plat ventre en tenant un haltère léger à deux mains devant toi ; lève bras et jambes, tiens 2 s."},"Y-T-W au sol":{"m":"Aucun","l":"Intermédiaire","d":"À plat ventre, lève les bras en Y, puis en T, puis en W, en serrant les omoplates à chaque fois. Mouvements lents, sans charge au début."},"Good morning (haltère)":{"m":"Haltère","l":"Intermédiaire","d":"Haltère contre la poitrine, charnière de hanche en gardant le dos plat jusqu'à sentir l'arrière des cuisses ; remonte en serrant les fessiers."},"Rowing renversé (sous table)":{"m":"Table","l":"Complexe","d":"Allongé sous une table très solide, saisis le bord, corps gainé en planche inversée ; tire la poitrine vers la table. Vérifie la stabilité de la table. Plus facile : genoux fléchis, pieds au sol."},"Développé militaire (haltère)":{"m":"Haltère","l":"Simple","d":"Debout, haltère contre l'épaule (ou à deux mains), pousse au-dessus de la tête sans cambrer ; redescends contrôlé. Règle une charge adaptée."},"Développé unilatéral (kettlebell)":{"m":"Kettlebell","l":"Intermédiaire","d":"Kettlebell en rack à l'épaule, pousse à la verticale ; abdos serrés, sans pencher le tronc."},"Élévations latérales (haltère)":{"m":"Haltère","l":"Simple","d":"Bras le long du corps, lève l'haltère sur le côté jusqu'à l'horizontale, coude légèrement fléchi ; alterne les bras. Charge légère."},"Élévations frontales (haltère)":{"m":"Haltère","l":"Simple","d":"Lève l'haltère devant toi jusqu'à hauteur d'épaule, sans balancer le buste."},"Oiseau (haltère)":{"m":"Haltère","l":"Intermédiaire","d":"Buste penché, bras légèrement fléchis ; écarte le bras sur le côté en serrant l'omoplate. Cible l'arrière des épaules."},"Arnold press":{"m":"Haltère","l":"Intermédiaire","d":"Haltère devant la poitrine, paume vers toi ; pousse en tournant la paume vers l'avant au-dessus de la tête, puis fais le mouvement inverse à la descente."},"Pike push-up pieds surélevés":{"m":"Chaise","l":"Complexe","d":"Pike push-up avec les pieds sur une chaise : la tête descend entre les mains. Très exigeant pour les épaules ; maîtrise d'abord le pike classique."},"Rotations externes (élastique)":{"m":"Élastique","l":"Simple","d":"Coude collé au corps à 90°, élastique tenu à la main ; tourne l'avant-bras vers l'extérieur. Renforce la coiffe des rotateurs."},"Upright row (kettlebell)":{"m":"Kettlebell","l":"Simple","d":"Kettlebell devant les cuisses, tire vers le menton coudes hauts (reste sous la ligne des épaules)."},"Bottoms-up press (kettlebell)":{"m":"Kettlebell","l":"Complexe","d":"Tiens la kettlebell à l'envers par la poignée (cloche vers le haut) à hauteur d'épaule et pousse à la verticale en gardant la cloche stable. Très gainant : charge légère, poignet neutre."},"Shrugs (haussements d'épaules)":{"m":"Haltère","l":"Simple","d":"Haltère le long du corps, hausse les épaules vers les oreilles, marque une pause, redescends."},"Curl haltère":{"m":"Haltère","l":"Simple","d":"Coudes collés, plie le bras pour monter l'haltère sans balancer."},"Curl marteau":{"m":"Haltère","l":"Simple","d":"Prise neutre (paume vers l'intérieur), curl en gardant le poignet droit."},"Curl concentré":{"m":"Haltère","l":"Simple","d":"Assis, coude sur la face interne de la cuisse, curl lent."},"Curl avec élastique":{"m":"Élastique","l":"Simple","d":"Pieds sur l'élastique ; curl en gardant les coudes fixes."},"Curl kettlebell":{"m":"Kettlebell","l":"Simple","d":"Kettlebell tenue par les cornes ou la poignée, curl contrôlé."},"Extension triceps (haltère)":{"m":"Haltère","l":"Simple","d":"Haltère à deux mains derrière la tête, coudes fixes ; tends les bras vers le plafond."},"Kickback triceps":{"m":"Haltère","l":"Simple","d":"Buste penché, coude collé au corps ; tends l'avant-bras vers l'arrière."},"Extension triceps (élastique)":{"m":"Élastique","l":"Simple","d":"Élastique tenu derrière la tête (une main en bas du dos), tends le bras vers le haut ; coude fixe."},"Pushdown triceps (élastique)":{"m":"Élastique","l":"Simple","d":"Élastique fixé en hauteur, pousse les mains vers le bas, coudes collés."},"Dips sur chaise":{"m":"Chaise","l":"Intermédiaire","d":"Mains sur le bord d'une chaise solide calée contre un mur, jambes devant ; fléchis les coudes à 90° puis repousse. Plus facile : genoux fléchis."},"Skull crusher au sol":{"m":"Haltère","l":"Intermédiaire","d":"Allongé, haltère à deux mains au-dessus de la poitrine ; fléchis les coudes pour descendre derrière la tête, puis tends."},"Curl poignet":{"m":"Haltère","l":"Simple","d":"Avant-bras sur la cuisse, paume vers le haut ; plie et déplie le poignet."},"Farmer's carry (kettlebell)":{"m":"Kettlebell","l":"Simple","d":"Marche en portant la kettlebell le long du corps, épaules basses, abdos serrés ; change de main."},"Élévations latérales (1,5 kg)":{"m":"Haltères 1,5 kg","l":"Simple","d":"Bras le long du corps, lève les haltères sur les côtés jusqu'à l'horizontale, coudes légèrement fléchis."},"Élévations frontales (1,5 kg)":{"m":"Haltères 1,5 kg","l":"Simple","d":"Lève les haltères devant toi jusqu'à hauteur d'épaule, sans balancer."},"Oiseau (1,5 kg)":{"m":"Haltères 1,5 kg","l":"Simple","d":"Buste penché, écarte les bras sur les côtés en serrant les omoplates."},"Rotations externes (1,5 kg)":{"m":"Haltères 1,5 kg","l":"Simple","d":"Coude à 90° collé au corps ; tourne l'avant-bras vers l'extérieur avec l'haltère. Mouvement lent."},"W press (1,5 kg)":{"m":"Haltères 1,5 kg","l":"Intermédiaire","d":"Haltères aux épaules, coudes écartés (forme de W) : serre les omoplates puis pousse les haltères au-dessus de la tête en Y."},"Arm circles lestés (1,5 kg)":{"m":"Haltères 1,5 kg","l":"Simple","d":"Bras tendus sur les côtés, petits cercles puis grands cercles, vers l'avant puis vers l'arrière."},"Curl alterné (1,5 kg)":{"m":"Haltères 1,5 kg","l":"Simple","d":"Curl en alternant bras gauche et bras droit, coudes fixes, 20 à 30 répétitions lentes."},"Renegade row léger (1,5 kg)":{"m":"Haltères 1,5 kg","l":"Complexe","d":"En position de pompe, mains sur deux haltères ; tire alternativement un haltère vers la hanche sans pivoter le bassin. Écarte les pieds pour la stabilité ; genoux au sol pour simplifier. Utilise des haltères qui ne roulent pas."},"Gainage face":{"m":"Aucun","l":"Simple","d":"Planche sur les avant-bras, corps aligné de la tête aux talons, abdos et fessiers serrés. Ne creuse pas le dos."},"Gainage coté":{"m":"Aucun","l":"Simple","d":"Appui sur un avant-bras et le côté du pied, bassin haut et aligné ; tiens la position puis change de côté."},"Abdo \"bouteille\"":{"m":"Aucun","l":"Simple","d":"Abdominaux (crunch ou relevé de buste) avec une bouteille d'eau tenue à deux mains pour alourdir le mouvement."},"Abdo touche talon":{"m":"Aucun","l":"Simple","d":"Allongé genoux fléchis, relève légèrement les épaules et touche alternativement le talon gauche puis le droit."},"Abdo groupé":{"m":"Aucun","l":"Simple","d":"Allongé, ramène en même temps genoux et buste l'un vers l'autre (position groupée), puis étends."},"Russian twist":{"m":"Aucun","l":"Intermédiaire","d":"Assis, buste incliné, pieds au sol (ou levés) ; fais pivoter le tronc d'un côté à l'autre en touchant le sol."},"Abdo essui-glace":{"m":"Aucun","l":"Intermédiaire","d":"Allongé, jambes tendues à la verticale ; descends-les d'un côté puis de l'autre sans toucher le sol, épaules collées au sol."},"Abdos ciseaux":{"m":"Aucun","l":"Simple","d":"Allongé, jambes tendues légèrement décollées ; croise-les alternativement, bas du dos plaqué au sol."},"Relevé de bassin":{"m":"Aucun","l":"Simple","d":"Allongé, jambes à la verticale ; décolle le bassin du sol en poussant les pieds vers le plafond, redescends en contrôle."},"Roulette à abdos (à genoux)":{"m":"Roulette abdos","l":"Intermédiaire","d":"À genoux, saisis la roulette et fais-la rouler vers l'avant en gardant le dos plat, puis reviens en contractant les abdos. N'avance que dans l'amplitude où tu contrôles le dos."},"Roulette à abdos (debout)":{"m":"Roulette abdos","l":"Complexe","d":"Même mouvement debout (pieds fixes) : amplitude et charge très élevées, réservé aux niveaux avancés. Fessiers serrés, dos plat. Plus facile : à genoux."},"Roulette en diagonale":{"m":"Roulette abdos","l":"Complexe","d":"Fais rouler la roulette en diagonale (gauche puis droite) pour solliciter les obliques ; contrôle le retour. Plus facile : roulette à genoux en ligne droite."},"Ab wheel pike":{"m":"Roulette abdos","l":"Complexe","d":"Pieds posés sur la roulette, en planche mains au sol ; ramène les hanches vers le haut en V (pike) en faisant rouler la roulette vers les mains, puis reviens. Très difficile."},"Gainage sur demi-sphère":{"m":"Demi-sphère","l":"Intermédiaire","d":"Planche avec les avant-bras sur la demi-sphère (instable) ; corps aligné, abdos serrés."},"Planche dynamique (up-down)":{"m":"Aucun","l":"Intermédiaire","d":"De la planche sur les avant-bras à la planche sur les mains, puis retour, en alternant le bras qui monte en premier. Hanches stables."},"Crunch":{"m":"Aucun","l":"Simple","d":"Sur le dos, genoux fléchis ; décolle les épaules en enroulant le buste, sans tirer sur la nuque."},"Crunch bicyclette":{"m":"Aucun","l":"Simple","d":"Sur le dos, pédale en rapprochant le coude d'un côté du genou opposé, en alternant."},"Crunch inversé":{"m":"Aucun","l":"Simple","d":"Sur le dos, ramène les genoux vers la poitrine en décollant le bassin, puis redescends lentement."},"Relevé de jambes":{"m":"Aucun","l":"Simple","d":"Sur le dos, jambes tendues : monte-les à la verticale puis redescends sans toucher le sol, bas du dos plaqué."},"Flutter kicks":{"m":"Aucun","l":"Simple","d":"Sur le dos, jambes tendues décollées du sol ; fais de petits battements alternés."},"V-ups":{"m":"Aucun","l":"Intermédiaire","d":"Sur le dos, monte simultanément buste et jambes tendues pour toucher les pieds en formant un V, puis redescends."},"Sit-ups":{"m":"Aucun","l":"Simple","d":"Sur le dos, genoux fléchis ; relève tout le buste jusqu'à la position assise, puis redescends en contrôle."},"Russian twist (kettlebell)":{"m":"Kettlebell","l":"Intermédiaire","d":"Assis, buste incliné, kettlebell à deux mains ; fais pivoter le tronc d'un côté à l'autre."},"Russian twist (haltère)":{"m":"Haltère","l":"Intermédiaire","d":"Assis, buste incliné, haltère à deux mains ; fais pivoter le tronc d'un côté à l'autre."},"Bird dog":{"m":"Aucun","l":"Simple","d":"À quatre pattes, étends le bras droit et la jambe gauche en alignement, tiens 2 s, puis alterne."},"Hollow body hold":{"m":"Aucun","l":"Intermédiaire","d":"Sur le dos, bras et jambes tendus décollés du sol, bas du dos plaqué, corps en « banane » ; tiens la position. Plus facile : genoux fléchis."},"Pallof press (élastique)":{"m":"Élastique","l":"Intermédiaire","d":"Debout de profil à un élastique fixé, mains devant la poitrine ; tends les bras en résistant à la rotation, puis reviens."},"Wood chop (élastique)":{"m":"Élastique","l":"Intermédiaire","d":"Élastique fixé en hauteur ; tire en diagonale vers le bas et l'extérieur en pivotant le tronc, comme pour fendre du bois."},"Wood chop (kettlebell)":{"m":"Kettlebell","l":"Intermédiaire","d":"Kettlebell à deux mains ; mouvement de bûcheron en diagonale d'une hanche à l'épaule opposée, en pivotant le tronc."},"Toe touches":{"m":"Aucun","l":"Simple","d":"Sur le dos, jambes à la verticale ; décolle les épaules pour toucher les pieds avec les mains."},"Gainage avec rotation (kettlebell)":{"m":"Kettlebell","l":"Complexe","d":"En planche sur une main, l'autre autour de la kettlebell posée au sol ; pousse-la sous le corps en pivotant, puis reviens. Hanches stables, pieds écartés pour plus de stabilité."},"Turkish get-up":{"m":"Kettlebell","l":"Complexe","d":"Allongé, kettlebell tenue bras tendu au plafond, regard sur la charge. Monte en plusieurs étapes : coude, main, bassin, genou, debout, puis refais le chemin inverse. Apprends le geste d'abord sans charge, puis avec une charge légère. Mouvement lent et contrôlé."},"Suitcase carry":{"m":"Kettlebell","l":"Simple","d":"Marche en portant la kettlebell d'un seul côté, buste bien droit sans pencher ; change de main."},"Crunch bras tendus (1,5 kg)":{"m":"Haltères 1,5 kg","l":"Simple","d":"Crunch en tenant un haltère de 1,5 kg dans chaque main, bras tendus au-dessus de la tête."},"Rotations de nuque":{"m":"Aucun","l":"Simple","d":"Rotations lentes de la tête, dans les deux sens, sans forcer."},"Cercles de bras avant":{"m":"Aucun","l":"Simple","d":"Cercles de bras amples vers l'avant."},"Cercles de bras arrière":{"m":"Aucun","l":"Simple","d":"Cercles de bras amples vers l'arrière."},"Rotations d'épaules":{"m":"Aucun","l":"Simple","d":"Haussements puis rotations des épaules vers l'arrière."},"Rotations du tronc":{"m":"Aucun","l":"Simple","d":"Pieds écartés, fais pivoter le tronc d'un côté à l'autre, bras relâchés."},"Cercles de hanches":{"m":"Aucun","l":"Simple","d":"Mains sur les hanches, grands cercles du bassin dans les deux sens."},"Squats lents au poids du corps":{"m":"Aucun","l":"Simple","d":"Squats lents et profonds pour mobiliser hanches, genoux et chevilles."},"Talons-fesses légers":{"m":"Aucun","l":"Simple","d":"Talons vers les fessiers, à petite allure."},"Montées de genoux légères":{"m":"Aucun","l":"Simple","d":"Montées de genoux à petite allure."},"Jumping jacks légers":{"m":"Aucun","l":"Simple","d":"Jumping jacks à petite allure pour monter progressivement en température."},"Rotations de chevilles":{"m":"Aucun","l":"Simple","d":"Sur une jambe, cercles de cheville dans les deux sens, puis change de côté."},"Inchworm (marche de la chenille)":{"m":"Aucun","l":"Intermédiaire","d":"Debout, penche-toi, marche avec les mains jusqu'à la planche, puis rapproche les pieds des mains et remonte. Jambes quasi tendues."},"Chat-vache (mobilité du dos)":{"m":"Aucun","l":"Simple","d":"À quatre pattes, alterne dos rond (chat) et dos creusé (vache), en coordonnant avec la respiration."},"Balancements de jambes":{"m":"Aucun","l":"Simple","d":"Appuyé à un mur, balance une jambe d'avant en arrière puis latéralement ; change de côté."}},"mat":{"Kettlebell":{"ok":true,"q":1},"Haltère":{"ok":true,"q":1},"Haltères 1,5 kg":{"ok":true,"q":1},"Élastique":{"ok":true,"q":2},"Roulette abdos":{"ok":true,"q":2},"Poignets de pompes":{"ok":true,"q":1},"Demi-sphère":{"ok":true,"q":1},"Corde à sauter":{"ok":true,"q":2},"Vélo":{"ok":true,"q":2},"Rameur":{"ok":true,"q":1},"Chaise":{"ok":true,"q":2},"Serviette":{"ok":false,"q":2},"Table":{"ok":false,"q":1}},"profiles":[{"n":"Débutant","e":30,"r":30},{"n":"Standard","e":40,"r":20},{"n":"Soutenu","e":40,"r":10},{"n":"Intense","e":50,"r":10},{"n":"Personnalisé 1","e":60,"r":15},{"n":"Personnalisé 2","e":45,"r":15},{"n":"Personnalisé 3","e":30,"r":5}]};
+const XL=/*XL_JSON*/null;
+(function(){"use strict";
+const CATS=['Cardio','Bas du corps','Haut du corps','Abdos'],LEVELS=['Simple','Intermédiaire','Complexe'];
+const CYCLE=['Cardio','Bas du corps','Haut du corps','Abdos','Cardio','Haut du corps','Bas du corps','Abdos'];
+const MAXROWS=160,WARM='Échauffement',COOL='Retour au calme',STRC='Étirements',ALLCATS=[...CATS,WARM,STRC],VER=3;
+const MATMODES=['Sans matériel','Avec matériel','Matériel uniquement'];
+const ECH_TYPES=['Aucun','Vélo','Rameur','Vélo + Rameur','Corde à sauter','Mobilité (poids du corps)'];
+const MODES=[['classic','Durée fixée','Des exercices enchaînés jusqu\'à la durée choisie.'],['circuit','Circuit','On tourne : chacun prend l\'exercice du précédent. Durée = (effort + repos) × exercices × boucles.'],['pyramide','Pyramide','Les paliers montent puis redescendent (ex. 20 s → 60 s → 20 s, ou 2 → 10 → 2 répétitions) sur un ou plusieurs exercices.'],['tabata','Tabata','Blocs de séries courtes (20 s d\'effort / 10 s de repos) sur un ou deux exercices.'],['emom','EMOM','Chaque minute : tu fais tes répétitions, puis tu te reposes jusqu\'à la minute suivante.'],['amrap','AMRAP','Un maximum de tours d\'une série d\'exercices dans un temps donné (compteur de tours).'],['reps','Séries','Séries au nombre de répétitions : tu appuies sur « Fait » puis repos chronométré.']];
+const COOLF=['Adapté à la séance','Complet','Haut du corps','Bas du corps'];
+const PHASE={[WARM]:'ÉCHAUFFEMENT',[COOL]:'RETOUR AU CALME',AMRAP:'AMRAP',EMOM:'EMOM',Séries:'SÉRIE',Tabata:'TABATA',Pyramide:'PYRAMIDE'};
+const GROUPMODES=['Circuit','Pyramide','Tabata','EMOM','Séries'];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const clone=o=>JSON.parse(JSON.stringify(o));
+const fmt=s=>{s=Math.max(0,Math.round(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0')};
+const fmtMin=s=>{s=Math.round(s);return Math.floor(s/60)+' min'+(s%60?' '+String(s%60).padStart(2,'0')+' s':'')};
+/* ---------- données intégrées : étirements, tapis ---------- */
+const STRETCH=[
+['Respiration profonde','tout',0,'Tapis','Allongé ou assis, inspire par le nez en gonflant le ventre, expire lentement par la bouche. Laisse le rythme cardiaque redescendre.'],
+['Étirement des quadriceps','bas',1,'Aucun','Debout (appui au mur si besoin), attrape un pied derrière toi et ramène le talon vers la fesse, genoux proches, bassin légèrement basculé.'],
+['Étirement des ischio-jambiers','bas',1,'Aucun','Une jambe tendue, talon au sol ; penche le buste vers l\'avant dos plat jusqu\'à sentir l\'arrière de la cuisse.'],
+['Étirement des mollets','bas',1,'Aucun','Mains au mur, une jambe tendue derrière toi talon au sol ; pousse le bassin vers le mur.'],
+['Étirement des fléchisseurs de hanche','bas',1,'Tapis','En fente basse, genou arrière au sol, bassin poussé vers l\'avant, buste droit.'],
+['Étirement des fessiers (figure 4)','bas',1,'Tapis','Allongé sur le dos, cheville posée sur le genou opposé ; tire la cuisse vers la poitrine.'],
+['Étirement des adducteurs (papillon)','bas',0,'Tapis','Assis, plantes de pieds jointes, genoux vers le sol, buste droit ; pousse doucement sur les genoux.'],
+['Posture de l\'enfant','dos',0,'Tapis','À genoux, fesses sur les talons, bras tendus devant toi, front au sol ; respire dans le dos.'],
+['Torsion du dos allongé','dos',1,'Tapis','Allongé sur le dos, ramène un genou et croise-le de l\'autre côté, épaules au sol, regard du côté opposé.'],
+['Cobra (étirement des abdos)','dos',0,'Tapis','À plat ventre, mains sous les épaules ; repousse le buste vers le haut sans forcer sur le bas du dos, bassin au sol.'],
+['Étirement des pectoraux','haut',1,'Aucun','Avant-bras contre un mur ou un cadre de porte, coude à hauteur d\'épaule ; pivote le buste à l\'opposé.'],
+['Étirement des épaules (bras croisé)','haut',1,'Aucun','Ramène un bras tendu en travers de la poitrine, aide-toi de l\'autre bras sans tirer sur l\'épaule.'],
+['Étirement des triceps','haut',1,'Aucun','Main dans le dos entre les omoplates ; pousse doucement le coude vers le haut avec l\'autre main.'],
+['Étirement des avant-bras','haut',1,'Aucun','Bras tendu devant toi, paume vers l\'avant ; tire doucement les doigts vers toi avec l\'autre main.'],
+['Étirement du cou','haut',1,'Aucun','Incline l\'oreille vers l\'épaule, main sur la tête en appui léger, épaule opposée relâchée.']];
+const ZONE={};STRETCH.forEach(s=>ZONE[s[0]]=s[1]);const UNI={};STRETCH.forEach(s=>UNI[s[0]]=!!s[2]);
+const TAPIS=['Dead bugs','Crabe main-pied','Superman gainage','Swim superman','Superman avec haltère','Y-T-W au sol','Développé couché au sol (haltère)','Écartés au sol (haltère)','Pull-over (haltère)','Skull crusher au sol','Hip thrust','Hip thrust unilatéral','Pont fessier','Pont fessier avec élastique','Pont fessier unijambiste','Pont fessier + pull-over (1,5 kg)','Donkey kicks','Fire hydrants','Kickback fessier (élastique)','Clamshell (élastique)','Leg curl glissé (serviette)','Nordic curl assisté','Abduction couché sur le côté','Adduction (élastique)','Gainage face','Gainage coté','Abdo "bouteille"','Abdo touche talon','Abdo groupé','Russian twist','Abdo essui-glace','Abdos ciseaux','Relevé de bassin','Roulette à abdos (à genoux)','Gainage sur demi-sphère','Planche dynamique (up-down)','Crunch','Crunch bicyclette','Crunch inversé','Relevé de jambes','Flutter kicks','V-ups','Sit-ups','Russian twist (kettlebell)','Russian twist (haltère)','Bird dog','Hollow body hold','Toe touches','Gainage avec rotation (kettlebell)','Turkish get-up','Crunch bras tendus (1,5 kg)','Chat-vache (mobilité du dos)'];
+(function addBuiltins(){
+  DATA.cats[STRC]=DATA.cats[STRC]||[];
+  STRETCH.forEach(s=>{if(!DATA.guide[s[0]])DATA.guide[s[0]]={m:s[3],l:'Simple',d:s[4]};if(!DATA.cats[STRC].includes(s[0]))DATA.cats[STRC].push(s[0])});
+  TAPIS.forEach(n=>{const g=DATA.guide[n];if(g){const it=(!g.m||g.m==='Aucun')?[]:g.m.split(';').map(x=>x.trim());if(!it.includes('Tapis')){it.push('Tapis');g.m=it.join('; ')}}});
+  if(!DATA.mat['Tapis'])DATA.mat['Tapis']={ok:true,q:4};
+  // matériel supprimé : « Serviette » et tous les exercices qui en dépendent
+  Object.keys(DATA.guide).forEach(n=>{const g=DATA.guide[n];if(g.m&&g.m.split(';').map(x=>x.trim()).includes('Serviette')){delete DATA.guide[n];Object.keys(DATA.cats).forEach(c=>{DATA.cats[c]=DATA.cats[c].filter(x=>x!==n)})}});
+  Object.keys(DATA.guide).forEach(n=>{const g=DATA.guide[n];if(g.d&&/serviette/i.test(g.d))g.d=g.d.replace(/ posé sur une serviette/i,' en appui léger')});
+  delete DATA.mat['Serviette'];
+})();
+/* ---------- réglages & données utilisateur ---------- */
+const DEF=()=>({ver:0,dureeTot:30,types:CATS.slice(),warmOn:true,coolOn:false,cirBy:'loops',view:'recap',echMin:5,echType:'Vélo',coolMin:0,coolSec:30,coolFocus:COOLF[0],profil:'Standard',bonus:10,matMode:'Avec matériel',levels:LEVELS.slice(),nbJ:1,names:['','','',''],mode:'classic',nSt:0,loops:3,loopRest:0,tabBlocks:4,tabEx:1,tabEff:20,tabRep:10,tabSets:8,tabRest:60,emomMin:12,emomEx:2,emomReps:10,amrapMin:10,amrapEx:4,amrapReps:10,rpEx:5,rpSets:3,rpReps:12,rpRest:60,rpSec:3,skipWarm:false,skipCool:false,tv:false,rotDir:1,mix:true,sameEx:true,sound:true,snd:'Classique',fold:{},pyMode:'Temps',pyEx:2,pyMin:20,pyMax:60,pyStep:10,pyRest:20,profiles:clone(DATA.profiles),mat:clone(DATA.mat),matDel:[],excluded:[],exAdd:{},exOver:{}});
+function migrate(d){
+  const set=(k,q)=>{d.mat[k]=Object.assign({ok:true},d.mat[k]||{},{q});d.matDel=d.matDel.filter(x=>x!==k)};
+  if((d.ver||0)<2){set('Haltères 1,5 kg',2);set('Chaise',2);set('Tapis',4);delete d.mat['Table'];if(!d.matDel.includes('Table'))d.matDel.push('Table')}
+  delete d.mat['Serviette'];if(!d.matDel.includes('Serviette'))d.matDel.push('Serviette');
+  d.excluded=(d.excluded||[]).filter(x=>x!=='Leg curl glissé (serviette)');
+  d.ver=VER;
+}
+const KEY=XL?'seance_xl_'+XL.stamp:'seance_complete_v1',FKEY='seance_favoris_v1',HKEY='seance_histo_v1';
+let S=DEF(),SESS=null,TAB='seance',FAV=[],HIST=[];
+function mergeSettings(o){
+  const d=DEF();for(const k in d){if(o&&o[k]!==undefined)d[k]=o[k]}
+  if(o&&!o.types&&o.type)d.types=o.type==='Mix'?CATS.slice():(CATS.includes(o.type)?[o.type]:CATS.slice());
+  if(!Array.isArray(d.types)||!d.types.length)d.types=CATS.slice();
+  if(!o||o.warmOn===undefined)d.warmOn=!!(d.echMin>0&&d.echType!=='Aucun');
+  if(!o||o.coolOn===undefined)d.coolOn=(+d.coolMin||0)>0;
+  if(d.echType==='Aucun'){d.echType='Vélo';d.warmOn=false}
+  if((d.ver||0)<VER)migrate(d);
+  return d;
+}
+function load(){
+  try{FAV=JSON.parse(localStorage.getItem(FKEY)||'[]')||[]}catch(e){FAV=[]}
+  try{HIST=JSON.parse(localStorage.getItem(HKEY)||'[]')||[]}catch(e){HIST=[]}
+  let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+  if(saved){S=mergeSettings(saved.s);SESS=saved.sess||null;return}
+  S=mergeSettings(XL?(XL.opts||{}):{});if(XL)SESS=(XL.session&&XL.session.rows&&XL.session.rows.length)?XL.session:null;
+}
+let warned=false;
+function store(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){if(!warned){warned=true;toast('Impossible d\'enregistrer dans ce navigateur (mode privé ?).')}}}
+const save=()=>store(KEY,{s:S,sess:SESS}),saveFav=()=>store(FKEY,FAV),saveHist=()=>store(HKEY,HIST);
+/* ---------- exercices : base + ajouts + modifications ---------- */
+let _ix=null;
+function ix(){
+  if(_ix)return _ix;
+  const names=[],seen=new Set(),base={},add=n=>{if(!seen.has(n)){seen.add(n);names.push(n)}};
+  Object.keys(DATA.guide).forEach(add);Object.values(DATA.cats).forEach(l=>l.forEach(add));Object.keys(S.exAdd).forEach(add);
+  Object.keys(DATA.cats).forEach(c=>DATA.cats[c].forEach(n=>{(base[n]=base[n]||[]).includes(c)||base[n].push(c)}));
+  return _ix={names,base};
+}
+const inval=()=>{_ix=null};
+function guide(n){
+  const a=S.exAdd[n],b=DATA.guide[n],o=S.exOver[n]||{},g=a?{m:a.m,l:a.l,d:a.d}:(b||{m:'Aucun',l:'Simple',d:''});
+  return {m:o.m!==undefined?o.m:g.m,l:o.l!==undefined?o.l:g.l,d:o.d!==undefined?o.d:g.d};
+}
+function catsOf(n){const a=S.exAdd[n];if(a)return a.c;const o=S.exOver[n];if(o&&o.c)return o.c;return ix().base[n]||[]}
+const catList=c=>ix().names.filter(n=>catsOf(n).includes(c));
+const findCat=n=>catsOf(n)[0]||null;
+const parseMat=m=>(!m||m==='Aucun')?[]:m.split(';').map(x=>x.trim()).filter(Boolean);
+const matDisp=n=>parseMat(guide(n).m).join(' + ');
+const hasEquip=n=>parseMat(guide(n).m).some(x=>x!=='Tapis');
+const isPerso=n=>!!S.exAdd[n]||!!S.exOver[n];
+/* ---------- règles de choix ---------- */
+const matQ=it=>{if(S.matDel.includes(it))return 0;const e=S.mat[it];return e?(e.ok?Math.max(1,e.q|0):0):1};
+function eligible(n){
+  const g=guide(n);if(S.excluded.includes(n)||!S.levels.includes(g.l))return false;
+  const has=hasEquip(n);
+  if(S.matMode==='Sans matériel'&&has)return false;
+  if(S.matMode==='Matériel uniquement'&&!has)return false;
+  return parseMat(g.m).every(x=>matQ(x)>0);
+}
+const capOK=(n,u)=>parseMat(guide(n).m).every(x=>(u[x]||0)+1<=matQ(x));
+const capN=(n,N)=>parseMat(guide(n).m).every(x=>matQ(x)>=N);
+const reserve=(n,u)=>parseMat(guide(n).m).forEach(x=>u[x]=(u[x]||0)+1);
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const cell=n=>({n,m:matDisp(n)});
+const isAll=r=>r.e.length>1&&r.e.every(x=>x.n===r.e[0].n);
+const cellsOf=r=>r.amrap?r.amrap:r.e;
+function pickClassic(cat,p,rows,cur,u){
+  const L=catList(cat);
+  for(let t=1;t<=5;t++){
+    const c=L.filter(n=>{
+      if(t<=4&&!eligible(n))return false;
+      if(t<=3&&!capOK(n,u))return false;
+      if(t<=1&&rows.some(r=>r.e[p]&&r.e[p].n===n))return false;
+      if(t<=2&&cur.some(x=>x.n===n))return false;
+      return true});
+    if(c.length){const n=rnd(c);reserve(n,u);return n}
+  }
+  return '—';
+}
+function pickShared(cat,rows,N){
+  const L=catList(cat);
+  for(let t=1;t<=4;t++){
+    const c=L.filter(n=>{
+      if(t<=3&&!eligible(n))return false;
+      if(t<=2&&!capN(n,N))return false;
+      if(t<=1&&rows.some(r=>r.e[0]&&r.e[0].n===n))return false;
+      return true});
+    if(c.length)return {n:rnd(c),t};
+  }
+  return {n:'—',t:5};
+}
+function pickRow(cat,hist,forceShared){
+  const N=S.nbJ;
+  if(N>1&&(S.sameEx||forceShared)){const pk=pickShared(cat,hist,N);return {e:Array.from({length:N},()=>cell(pk.n)),t:pk.t}}
+  const u={},cur=[];for(let p=0;p<N;p++)cur.push(cell(pickClassic(cat,p,hist,cur,u)));return {e:cur,t:0};
+}
+function pickStations(count){
+  const st=[],u={};
+  for(let i=0;i<count;i++){
+    const cat=catAt(i),L=catList(cat);let n='—';
+    for(let t=1;t<=5;t++){
+      const c=L.filter(x=>{
+        if(t<=4&&!eligible(x))return false;
+        if((t<=2)&&!capOK(x,u))return false;
+        if((t===1||t===3)&&st.includes(x))return false;
+        return true});
+      if(c.length){n=rnd(c);break}
+    }
+    if(n!=='—')reserve(n,u);st.push(n);
+  }
+  return st;
+}
+/* ---------- échauffement (blocs condensés) ---------- */
+function warmUnits(type){
+  const types={'Vélo':['Vélo'],'Rameur':['Rameur'],'Vélo + Rameur':['Vélo','Rameur'],'Corde à sauter':['Corde à sauter']}[type]||[];
+  const q=types.map(matQ),units=[];
+  for(let k=0;k<12;k++)types.forEach((t,i)=>{if(k<q[i]&&units.length<12)units.push(t)});
+  return {units,ntypes:q.filter(x=>x>0).length};
+}
+function mobName(s,d,mob){
+  if(!mob.length)return 'Mobilité libre';
+  const cnt=Math.min(4,Math.max(1,Math.round(d/30))),a=[];
+  for(let i=0;i<cnt;i++)a.push(mob[(s*cnt+i)%mob.length]);
+  return 'Mobilité : '+a.join(' → ');
+}
+function warmup(){
+  let type=S.echType;if(S.matMode==='Sans matériel')type='Mobilité (poids du corps)';
+  const W=Math.round(S.echMin*60);if(W<=0||type==='Aucun')return [];
+  const mob=catList(WARM),N=S.nbJ,rows=[];
+  const {units,ntypes}=type==='Mobilité (poids du corps)'?{units:[],ntypes:0}:warmUnits(type);
+  if(!units.length){
+    const n=Math.max(1,Math.floor(W/30));
+    for(let j=0;j<n;j++){const nm=mob.length?mob[j%mob.length]:'Mobilité libre';
+      rows.push({c:WARM,d:j===n-1?W-30*(n-1):30,r:0,e:Array.from({length:N},()=>({n:nm,m:''}))})}
+    return rows;
+  }
+  const K=units.length,G=Math.ceil(N/K),h=ntypes>=2?2:1,T=G*h,L=Math.floor(W/T);
+  for(let s=0;s<T;s++){
+    const blk=Math.floor(s/h)+1,half=s%h,d=s===T-1?W-L*(T-1):L,e=[];
+    for(let p=0;p<N;p++){
+      const gp=Math.floor(p/K)+1,ip=p%K;
+      if(gp===blk){const m=units[(ip+half)%K];
+        const nm=m==='Corde à sauter'?(h===1?'Corde à sauter - échauffement':'Corde à sauter - allure modérée'):(h===1?m+' - échauffement progressif':m+' - allure modérée');
+        e.push({n:nm,m});
+      }else e.push({n:mobName(s,d,mob),m:''});
+    }
+    rows.push({c:WARM,d,r:0,e});
+  }
+  return rows;
+}
+/* ---------- retour au calme (étirements) ---------- */
+const autoCool=m=>m<720?120:m<1500?180:m<2400?300:m<3600?420:600;
+function coolFocusAuto(){const t=S.types,h=t.includes('Haut du corps'),b=t.includes('Bas du corps')||t.includes('Cardio');return h&&!b?'Haut du corps':(b&&!h?'Bas du corps':'Complet')}
+function coolRows(W){
+  if(W===undefined)W=Math.round((+S.coolMin||0)*60);
+  if(W<=0)return [];
+  const N=S.nbJ,focus=coolFocusAuto();
+  const ok={'Complet':['haut','bas','dos','tout'],'Haut du corps':['haut','dos','tout'],'Bas du corps':['bas','dos','tout']}[focus];
+  const L=catList(STRC).filter(n=>!S.excluded.includes(n)&&parseMat(guide(n).m).every(x=>matQ(x)>0)&&ok.includes(ZONE[n]||'tout'));
+  if(!L.length)return [];
+  const want=Math.max(1,Math.round(W/30)),slots=[];
+  for(const n of L){if(slots.length>=want)break;if(UNI[n]){slots.push([n,' – côté gauche']);slots.push([n,' – côté droit'])}else slots.push([n,''])}
+  const d0=Math.floor(W/slots.length);
+  return slots.map((s,i)=>({c:COOL,d:i===slots.length-1?W-d0*(slots.length-1):d0,r:0,e:Array.from({length:N},()=>({n:s[0]+s[1],m:matDisp(s[0]).replace(/^Aucun$/,''),g:s[0]}))}));
+}
+/* circuit : calcule exercices × boucles pour approcher une durée cible */
+function circuitPlan(avail,tEff,tRep){
+  const N=S.nbJ,t=Math.max(1,tEff+tRep),lr=+S.loopRest||0,fix=(+S.nSt||0)>0?Math.min(12,Math.max(+S.nSt,N,2)):0;let best=null;
+  for(let st=Math.max(2,N);st<=12;st++){
+    if(fix&&st!==fix)continue;
+    for(let L=1;L<=20;L++){
+      if(st*L>MAXROWS-40)break;
+      const tot=st*L*t+(L-1)*lr;
+      if(L>1&&tot>avail+t/2)break;
+      const score=Math.abs(avail-tot)/t*40+(st%N?25:0)+3*(st-N)+(st>8?(st-8)*15:0)+(L<3?(3-L)*20:0)+(L>6?(L-6)*20:0);
+      if(!best||score<best.score)best={st,L,score,tot};
+    }
+  }
+  return best||{st:Math.max(2,N),L:1,tot:0};
+}
+/* ---------- génération ---------- */
+function profil(){const p=S.profiles.find(x=>x.n===S.profil)||S.profiles[1]||{e:40,r:20};return {e:Math.max(5,+p.e||40),r:Math.max(0,+p.r||0)}}
+const catSeq=()=>S.types.length>=CATS.length?CYCLE:CATS.filter(c=>S.types.includes(c));
+const catAt=i=>{const q=catSeq();return q[i%q.length]};
+const typesLabel=()=>S.types.length>=CATS.length?'Mix':S.types.join(' + ');
+const sumT=rs=>rs.reduce((a,r)=>a+r.d+r.r,0);
+function generate(){
+  const N=S.nbJ,{e:tEff,r:tRep}=profil(),warm=S.warmOn?warmup():[],rows=warm.slice(),info={warn:[]};
+  const warmSec=sumT(warm),tgt=Math.round(S.dureeTot*60),timed=S.mode==='classic'||(S.mode==='circuit'&&S.cirBy==='time');
+  let cool=(timed&&S.coolOn)?coolRows(autoCool(tgt)):[];
+  const coolSec=sumT(cool);
+  if(S.matMode==='Sans matériel'&&S.warmOn&&S.echType!=='Mobilité (poids du corps)'&&S.echMin>0)info.warn.push('Mode sans matériel : échauffement remplacé par de la mobilité.');
+  const shared=N>1&&S.sameEx;let relaxed=0,label='';
+  const mode=S.mode;
+  if(mode==='circuit'){
+    let st,loops;
+    if(S.cirBy==='time'){const pl=circuitPlan(tgt-warmSec-coolSec,tEff,tRep);st=pl.st;loops=pl.L;info.warn.push('Circuit calculé pour viser '+S.dureeTot+' min : '+st+' exercices × '+loops+' boucle'+(loops>1?'s':'')+'.')}
+    else{st=+S.nSt||0;if(st<N)st=N>=2?N:(st||4);if(st<2)st=2;loops=Math.max(1,+S.loops||1)}
+    const stations=pickStations(st);
+    for(let t=0;t<loops*st&&rows.length<MAXROWS;t++){
+      const e=[];for(let p=0;p<N;p++){const k=(((p-(t%st))%st)+st)%st;e.push(cell(stations[k]))}
+      const lastOfLoop=(t%st===st-1)&&(Math.floor(t/st)<loops-1);
+      rows.push({c:'Circuit',d:tEff,r:tRep+(lastOfLoop?(+S.loopRest||0):0),e,loop:Math.floor(t/st)+1,rd:t%st+1});
+    }
+    info.circuit={stations,loops,st};label='Circuit '+st+' ex. × '+loops;
+  }else if(mode==='pyramide'){
+    const K=Math.max(1,+S.pyEx),isR=S.pyMode==='Répétitions',mn=Math.max(1,+S.pyMin),mx=Math.max(mn,+S.pyMax),stp=Math.max(1,+S.pyStep),up=[];
+    for(let v=mn;v<=mx;v+=stp)up.push(v);
+    const seq=up.concat(up.slice(0,-1).reverse()),ctx=rows.slice(),exs=[];
+    for(let k=0;k<K;k++){const pk=pickRow(catAt(k),ctx);if(pk.t>=3)relaxed++;exs.push(pk.e);ctx.push({e:pk.e})}
+    let cut=false;
+    for(let l=0;l<seq.length;l++)for(let k=0;k<K;k++){
+      if(rows.length>=MAXROWS){cut=true;continue}
+      const v=seq[l],last=(l===seq.length-1&&k===K-1);
+      rows.push({c:'Pyramide',d:isR?Math.max(1,Math.round(v*S.rpSec)):Math.max(5,v),r:last?0:+S.pyRest,man:isR||undefined,e:exs[k].map(x=>isR?Object.assign({},x,{rp:v}):x),lvl:l+1,nl:seq.length,ex:k+1,ne:K,val:v,unit:isR?'rép.':'s'});
+    }
+    if(cut)info.warn.push('Pyramide tronquée à '+MAXROWS+' lignes : augmente le pas.');
+    label='Pyramide '+mn+'→'+mx+(isR?' rép.':' s')+' · '+K+' ex.';
+  }else if(mode==='tabata'){
+    const B=Math.max(1,+S.tabBlocks),K=Math.max(1,+S.tabEx),sets=Math.max(1,+S.tabSets);
+    for(let b=0;b<B;b++){
+      const ctx=rows.slice(),exs=[];
+      for(let k=0;k<K;k++){const pk=pickRow(catAt(b*K+k),ctx);if(pk.t>=3)relaxed++;exs.push(pk.e);ctx.push({e:pk.e})}
+      for(let s=0;s<sets&&rows.length<MAXROWS;s++)rows.push({c:'Tabata',d:+S.tabEff,r:(s===sets-1)?(b<B-1?+S.tabRest:0):+S.tabRep,e:exs[s%K],blk:b+1,nb:B,set:s+1,ns:sets});
+    }
+    label='Tabata '+B+' bloc'+(B>1?'s':'');
+  }else if(mode==='emom'){
+    const M=Math.max(1,+S.emomMin),K=Math.max(1,+S.emomEx),exs=[],ctx=rows.slice();
+    for(let k=0;k<K;k++){const pk=pickRow(catAt(k),ctx);if(pk.t>=3)relaxed++;exs.push(pk.e);ctx.push({e:pk.e})}
+    for(let m=0;m<M&&rows.length<MAXROWS;m++)rows.push({c:'EMOM',d:60,r:0,e:exs[m%K].map(x=>Object.assign({},x,{rp:+S.emomReps})),min:m+1,nm:M});
+    label='EMOM '+M+' min';
+  }else if(mode==='amrap'){
+    const K=Math.max(1,+S.amrapEx),list=[],ctx=rows.slice();
+    for(let k=0;k<K;k++){const pk=pickRow(catAt(k),ctx,true);if(pk.t>=3)relaxed++;list.push(Object.assign({},pk.e[0],{rp:+S.amrapReps}));ctx.push({e:pk.e})}
+    rows.push({c:'AMRAP',d:Math.max(1,+S.amrapMin)*60,r:0,e:Array.from({length:N},()=>list[0]),amrap:list});
+    label='AMRAP '+S.amrapMin+' min';
+  }else if(mode==='reps'){
+    const E=Math.max(1,+S.rpEx),sets=Math.max(1,+S.rpSets),ctx=rows.slice();
+    for(let x=0;x<E;x++){
+      const pk=pickRow(catAt(x),ctx);if(pk.t>=3)relaxed++;ctx.push({e:pk.e});
+      for(let s=0;s<sets&&rows.length<MAXROWS;s++)rows.push({c:'Séries',d:Math.round(S.rpReps*S.rpSec),r:(x===E-1&&s===sets-1)?0:+S.rpRest,man:true,e:pk.e.map(y=>Object.assign({},y,{rp:+S.rpReps})),ex:x+1,ne:E,set:s+1,ns:sets});
+    }
+    label='Séries '+E+' ex. × '+sets;
+  }else{
+    const block=Math.round(S.dureeTot*60)-warmSec-coolSec;let cum=0,m=0;
+    while(rows.length<MAXROWS){
+      const cat=catAt(m),eff=tEff+(cat==='Cardio'?S.bonus:0);
+      if(cum+eff+tRep>block)break;
+      const pk=pickRow(cat,rows);if(pk.t>=3)relaxed++;
+      rows.push({c:cat,d:eff,r:tRep,e:pk.e});cum+=eff+tRep;m++;
+    }
+    label=typesLabel()+' · '+S.dureeTot+' min';
+  }
+  if(shared&&mode!=='circuit')info.warn.push('Même exercice pour tous : seuls les exercices dont le matériel existe en '+N+' exemplaires sont proposés.');
+  if(relaxed)info.warn.push('Matériel insuffisant pour '+N+' personnes sur '+relaxed+' créneau(x) : ajoute du matériel ou passe en « Exercices différents ».');
+  if(S.coolOn&&!timed)cool=coolRows(autoCool(sumT(rows)-warmSec));
+  cool.forEach(r=>rows.push(r));
+  return {n:N,names:S.names.slice(0,N).map((x,i)=>x.trim()||'Joueur '+(i+1)),rows,info,mode,label};
+}
+const total=ss=>sumT(ss.rows);
+function rowConflicts(row){
+  if(row.c===WARM||row.c===COOL)return [];
+  if(row.amrap)return [...new Set(row.amrap.flatMap(x=>parseMat(guide(x.n).m)).filter(i=>row.e.length>matQ(i)))];
+  const u={};row.e.forEach(x=>parseMat(guide(x.n).m).forEach(i=>u[i]=(u[i]||0)+1));
+  return Object.keys(u).filter(i=>u[i]>matQ(i));
+}
+/* ---------- permuter un exercice ---------- */
+const sameGroup=(r,row)=>r.c===row.c&&(row.c==='Tabata'?r.blk===row.blk:(row.c==='Séries'||row.c==='Pyramide')?r.ex===row.ex:true);
+function swapContext(ri,p){
+  const row=SESS.rows[ri],old=row.e[p].n,all=isAll(row),grp=GROUPMODES.includes(row.c);
+  let cat=row.c;if(grp||!CATS.includes(cat))cat=findCat(old);
+  if(!cat||!CATS.includes(cat))cat=catsOf(old).find(c=>CATS.includes(c))||null;
+  return {row,p,old,all,grp,cat,group:grp?SESS.rows.filter(r=>sameGroup(r,row)):[row]};
+}
+const swapRepl=(c,r,x,q)=>(c.grp||c.all||(r===c.row&&q===c.p))&&x.n===c.old;
+function swapApply(ri,p,nn){const c=swapContext(ri,p);c.group.forEach(r=>{r.e=r.e.map((x,q)=>swapRepl(c,r,x,q)?Object.assign({},x,{n:nn,m:matDisp(nn)}):x)});const ci=SESS.info&&SESS.info.circuit;if(c.grp&&ci&&ci.stations)ci.stations=ci.stations.map(n=>n===c.old?nn:n)}
+function swapEx(ri,p){
+  const c=swapContext(ri,p);if(!c.cat)return;
+  const inSess=new Set();SESS.rows.forEach(r=>cellsOf(r).forEach(x=>inSess.add(x.n)));
+  const feasible=nn=>c.group.every(r=>{const uu={};r.e.forEach((x,q)=>parseMat(guide(swapRepl(c,r,x,q)?nn:x.n).m).forEach(i=>uu[i]=(uu[i]||0)+1));return Object.keys(uu).every(i=>uu[i]<=matQ(i))});
+  const cand=catList(c.cat).filter(n=>n!==c.old&&eligible(n));
+  let c1=cand.filter(n=>!inSess.has(n)&&feasible(n));if(!c1.length)c1=cand.filter(feasible);if(!c1.length)c1=cand;
+  if(!c1.length){toast('Aucun autre exercice disponible');return}
+  swapApply(ri,p,rnd(c1));save();render();
+}
+function amApply(ri,k,nn){const row=SESS.rows[ri];row.amrap[k]=Object.assign({},row.amrap[k],{n:nn,m:matDisp(nn)});row.e=row.e.map(()=>row.amrap[0])}
+function swapAm(ri,k){
+  const row=SESS.rows[ri],old=row.amrap[k].n,N=row.e.length,cat=findCat(old);if(!cat)return;
+  const c=catList(cat).filter(n=>n!==old&&eligible(n)&&capN(n,N)&&!row.amrap.some(x=>x.n===n));
+  if(!c.length){toast('Aucun autre exercice disponible');return}
+  amApply(ri,k,rnd(c));save();render();
+}
+function openPicker(ref){
+  const am=ref[0]==='a',ab=ref.slice(2).split(',').map(Number),ri=ab[0],p=ab[1];let old,cat;
+  if(am){old=SESS.rows[ri].amrap[p].n;cat=findCat(old)}else{const c=swapContext(ri,p);old=c.old;cat=c.cat}
+  if(!cat){toast('Cet exercice ne peut pas être remplacé.');return}
+  PK={am,ri,p,old,cat,q:'',all:false};drawPicker();
+}
+function pkHtml(){
+  const q=PK.q.toLowerCase(),L=catList(PK.cat).filter(n=>n!==PK.old&&(PK.all||eligible(n))&&(!q||n.toLowerCase().includes(q)));
+  return L.map(n=>'<button class="btn sec pkb" data-pk="'+esc(n)+'">'+esc(n)+'<small>'+esc(matDisp(n)||'sans matériel')+' · '+guide(n).l+'</small></button>').join('')||'<div class="mu" style="margin-top:8px">Aucun exercice.</div>';
+}
+function drawPicker(){openModal('<h2>Choisir un exercice</h2><div class="mu" style="font-size:.85rem;margin-bottom:8px">Remplace « '+esc(PK.old)+' » ('+esc(PK.cat)+')</div><input type="text" id="pk_q" placeholder="Rechercher…" value="'+esc(PK.q)+'"><div class="chips" style="margin-top:8px"><button class="chip'+(PK.all?' on':'')+'" data-pkall="1">Inclure les exercices exclus par les filtres</button></div><div class="pkl" id="pkl">'+pkHtml()+'</div><button class="btn sec" style="margin-top:10px" data-a="close">Annuler</button>')}
+/* ---------- fenêtres ---------- */
+function openModal(h){const m=$('#modal');m.className='modal';m.innerHTML='<div class="box">'+h+'</div>'}
+function closeModal(){$('#modal').className='hide'}
+let CB=null;
+function askConfirm(msg,fn,yes,no){CB=fn;openModal('<p style="font-size:1.05rem">'+esc(msg)+'</p><div class="row2" style="margin-top:12px"><button class="btn bad" data-a="cfyes">'+esc(yes||'Oui, supprimer')+'</button><button class="btn sec" data-a="close">'+esc(no||'Annuler')+'</button></div>')}
+function toast(t){openModal('<p>'+esc(t)+'</p><button class="btn sec" data-a="close">OK</button>')}
+function info(n){
+  const g=guide(n);
+  openModal('<h2>'+esc(n)+'</h2><p><span class="lv '+g.l+'">'+g.l+'</span> &nbsp; <span class="mu">Matériel : '+esc(matDisp(n)||'aucun')+'</span></p><p>'+esc(g.d||'Pas de description.')+'</p><div class="row2"><button class="btn sec" data-ed="'+esc(n)+'">✏️ Modifier</button><button class="btn" data-a="close">Fermer</button></div>');
+}
+/* ---------- éditeur d'exercice ---------- */
+let ED=null;
+function editEx(name){
+  const isNew=name===null,g=isNew?{m:'Aucun',l:'Simple',d:''}:guide(name);
+  ED={isNew,orig:isNew?'':name,name:isNew?'':name,custom:isNew||!!S.exAdd[name],cats:isNew?['Cardio']:catsOf(name).slice(),lv:g.l,items:parseMat(g.m),d:g.d};
+  drawEd();
+}
+function drawEd(){
+  const mats=Object.keys(S.mat);ED.items.forEach(i=>{if(!mats.includes(i))mats.push(i)});
+  openModal('<h2>'+(ED.isNew?'Nouvel exercice':'Modifier l\'exercice')+'</h2>'+
+   '<label class="f">Nom</label><input type="text" id="ed_n" value="'+esc(ED.name)+'">'+(ED.isNew||ED.custom?'':'<div class="mu" style="font-size:.78rem;margin-top:4px">Renommer un exercice de base crée une copie personnalisée et retire l\'original de la liste.</div>')+''+
+   '<label class="f" style="margin-top:10px">Catégories</label><div class="chips">'+ALLCATS.map(c=>'<button class="chip'+(ED.cats.includes(c)?' on':'')+'" data-ec="'+esc(c)+'">'+c+'</button>').join('')+'</div>'+
+   '<label class="f" style="margin-top:10px">Difficulté</label><div class="chips">'+LEVELS.map(l=>'<button class="chip'+(ED.lv===l?' on':'')+'" data-el="'+l+'">'+l+'</button>').join('')+'</div>'+
+   '<label class="f" style="margin-top:10px">Matériel nécessaire (aucun = sans matériel)</label><div class="chips">'+mats.map(m=>'<button class="chip'+(ED.items.includes(m)?' on':'')+'" data-em="'+esc(m)+'">'+esc(m)+'</button>').join('')+'</div>'+
+   '<label class="f" style="margin-top:10px">Description</label><textarea id="ed_d">'+esc(ED.d)+'</textarea>'+
+   '<div class="row2" style="margin-top:12px"><button class="btn" data-a="edsave">Enregistrer</button><button class="btn sec" data-a="close">Annuler</button></div>'+
+   (ED.isNew?'':'<div class="row2" style="margin-top:8px">'+(isPerso(ED.name)&&!S.exAdd[ED.name]?'<button class="btn sec" data-a="edreset">Rétablir d\'origine</button>':'<span></span>')+'<button class="btn bad" data-a="eddel">'+(ED.custom?'Supprimer':'Retirer de la liste')+'</button></div>'));
+}
+function edSave(){
+  const nm=(ED.name||'').trim();
+  if(!nm)return toast('Donne un nom à l\'exercice.');
+  if(!ED.cats.length)return toast('Choisis au moins une catégorie.');
+  const renamed=!ED.isNew&&nm!==ED.orig;
+  if((ED.isNew||renamed)&&ix().names.includes(nm))return toast('Un exercice porte déjà ce nom.');
+  const o={c:ED.cats.slice(),m:ED.items.length?ED.items.join('; '):'Aucun',l:ED.lv,d:ED.d};
+  if(ED.isNew)S.exAdd[nm]=o;
+  else if(renamed){
+    if(ED.custom){delete S.exAdd[ED.orig];S.excluded=S.excluded.map(x=>x===ED.orig?nm:x)}
+    else{delete S.exOver[ED.orig];if(!S.excluded.includes(ED.orig))S.excluded.push(ED.orig)}
+    S.exAdd[nm]=o;ED.name=nm;ED.orig=nm;ED.custom=true;
+  }else if(ED.custom)S.exAdd[nm]=o;else S.exOver[nm]=o;
+  inval();save();closeModal();render();
+}
+function edDelete(){
+  const n=ED.name;
+  if(ED.custom){delete S.exAdd[n];S.excluded=S.excluded.filter(x=>x!==n)}else if(!S.excluded.includes(n))S.excluded.push(n);
+  inval();save();closeModal();render();
+}
+/* ---------- matériel ---------- */
+function addMat(){openModal('<h2>Ajouter du matériel</h2><label class="f">Nom</label><input type="text" id="eq_n" placeholder="ex : Barre de traction"><label class="f" style="margin-top:10px">Quantité (exemplaires utilisables en même temps)</label><input type="number" id="eq_q" min="1" max="10" value="1"><div class="row2" style="margin-top:12px"><button class="btn" data-a="eqsave">Ajouter</button><button class="btn sec" data-a="close">Annuler</button></div>')}
+function saveMat(){
+  const n=($('#eq_n').value||'').replace(/;/g,',').trim(),q=Math.max(1,Math.min(10,+$('#eq_q').value||1));
+  if(!n)return toast('Donne un nom au matériel.');
+  if(S.mat[n])return toast('Ce matériel existe déjà.');
+  S.mat[n]={ok:true,q};S.matDel=S.matDel.filter(x=>x!==n);save();closeModal();render();
+}
+function delMat(n){
+  const k=ix().names.filter(x=>parseMat(guide(x).m).includes(n)).length;
+  askConfirm('Supprimer « '+n+' » ?'+(k?' '+k+' exercice(s) qui l\'utilisent ne seront plus proposés.':''),()=>{delete S.mat[n];if(!S.matDel.includes(n))S.matDel.push(n);save();render()});
+}
+/* ---------- favoris, historique, sauvegarde ---------- */
+function askSave(){
+  const d=SESS?(SESS.label||fmtMin(total(SESS))):'';
+  openModal('<h2>⭐ Enregistrer la séance</h2><label class="f">Nom</label><input type="text" id="fv_n" value="'+esc(d)+'"><div class="row2" style="margin-top:12px"><button class="btn" data-a="favsave">Enregistrer</button><button class="btn sec" data-a="close">Annuler</button></div>');
+}
+function favSave(){
+  const nm=($('#fv_n').value||'').trim()||'Séance';
+  FAV.unshift({id:Date.now(),name:nm,date:new Date().toISOString(),sess:clone(SESS)});saveFav();closeModal();toast('Séance enregistrée dans ⭐ Favoris.');
+}
+function backup(){
+  openModal('<h2>Sauvegarde / restauration</h2><p class="mu" style="font-size:.85rem">Copie ce texte pour sauvegarder tes réglages, exercices, matériel, favoris et historique. Pour restaurer (ou transférer vers un autre appareil), colle-le ici puis appuie sur Importer.</p><textarea id="bk" style="min-height:140px">'+esc(JSON.stringify({v:2,s:S,fav:FAV,hist:HIST}))+'</textarea><div class="row2" style="margin-top:10px"><button class="btn sec" data-a="bkcopy">Copier</button><button class="btn" data-a="bkimp">Importer</button></div><button class="btn sec" style="margin-top:8px" data-a="close">Fermer</button>');
+}
+function bkImport(){
+  try{const d=JSON.parse($('#bk').value);if(!d||!d.s)throw 0;S=mergeSettings(d.s);FAV=Array.isArray(d.fav)?d.fav:[];HIST=Array.isArray(d.hist)?d.hist:[];inval();save();saveFav();saveHist();closeModal();render();toast('Données importées.')}catch(e){toast('Texte invalide : rien n\'a été modifié.')}
+}
+const dayKey=d=>{d=new Date(d);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+function histStats(){
+  const ok=HIST.filter(h=>h.finished),now=Date.now(),week=ok.filter(h=>now-new Date(h.date)<7*864e5).length;
+  const days=new Set(ok.map(h=>dayKey(h.date)));let streak=0,d=new Date();
+  if(!days.has(dayKey(d)))d=new Date(now-864e5);
+  while(days.has(dayKey(d))){streak++;d=new Date(d.getTime()-864e5)}
+  return {n:ok.length,time:HIST.reduce((a,h)=>a+(h.done||0),0),week,streak};
+}
+function elapsedRun(){return Math.round((Date.now()-R.t0-R.pausedMs-(R.paused?Date.now()-R.pauseStart:0))/1000)}
+function histSync(state){
+  if(!R)return;
+  const el=elapsedRun(),st=R.steps[Math.min(R.i,R.steps.length-1)];
+  if(!R.hid){
+    if(state!=='end'&&!(R.i>0||el>=10))return;
+    R.hid=Date.now();HIST.unshift({id:R.hid,date:new Date(R.t0).toISOString(),label:SESS.label||'Séance',n:SESS.n,planned:total(SESS),done:0,finished:false,rating:0,rounds:0,rowsDone:0,rowsTotal:SESS.rows.length,sess:clone(SESS)});
+  }
+  const e=HIST.find(x=>x.id===R.hid);if(!e)return;
+  e.done=Math.max(0,el);e.rounds=R.rounds||0;e.finished=(state==='end');
+  e.rowsDone=state==='end'?SESS.rows.length:(st&&st.row>=0?(st.k==='rest'?st.row+1:st.row):0);
+  HIST=HIST.slice(0,200);saveHist();
+}
+/* ---------- interface ---------- */
+function render(){
+  const tabs=[['seance','Séance'],['reglages','Réglages'],['guide','Guide'],['favoris','⭐ Favoris'],['histo','Historique']];
+  let h='<h1>🏋️ Ma séance</h1><div class="tabs">'+tabs.map(t=>'<button class="tab'+(TAB===t[0]?' on':'')+'" data-tab="'+t[0]+'">'+t[1]+'</button>').join('')+'</div>';
+  h+=TAB==='seance'?vSeance():TAB==='reglages'?vReglages():TAB==='guide'?vGuide():TAB==='favoris'?vFav():vHisto();
+  const bar=(TAB==='seance'||TAB==='reglages')?(SESS?'<button class="btn sec" data-a="gen">🔄 Régénérer</button><button class="btn sec" style="flex:0 0 64px" data-a="ask" aria-label="Enregistrer">⭐</button><button class="btn ok" data-a="run">▶ Démarrer</button>':'<button class="btn" data-a="gen">Générer la séance</button>'):'';
+  h+='<div class="bar"><div class="in">'+bar+'</div></div>';
+  const y=window.scrollY;$('#app').innerHTML=h;initWheels();window.scrollTo(0,y);
+}
+const lineOf=(x,withMat)=>(x.rp?x.rp+' × ':'')+esc(x.n)+(withMat&&x.m?' <small>· '+esc(x.m)+'</small>':'');
+function infoBtn(x,r){return (r.c!==WARM&&(DATA.guide[x.g||x.n]||S.exAdd[x.g||x.n]||S.exOver[x.g||x.n]))?'<button class="ib" data-i="'+esc(x.g||x.n)+'">ℹ︎</button>':''}
+function exLines(r,i){
+  const canSwap=r.c!==WARM&&r.c!==COOL;
+  if(r.amrap)return r.amrap.map((x,k)=>'<div class="ex"><div class="n">'+lineOf(x,true)+'</div>'+infoBtn(x,r)+'<button class="ib" data-sa="'+i+','+k+'">🔄</button></div>').join('');
+  const one=x=>infoBtn(x,r)+(canSwap&&DATA.guide[x.n]!==undefined||canSwap&&(S.exAdd[x.n]||S.exOver[x.n])?'':'');
+  if(isAll(r)){const x=r.e[0];return '<div class="ex"><div class="n">'+(SESS.n>1?'<small>Tous : </small>':'')+lineOf(x,true)+'</div>'+infoBtn(x,r)+(canSwap&&infoBtn(x,r)?'<button class="ib" data-sw="'+i+',0">🔄</button>':'')+'</div>'}
+  return r.e.map((x,p)=>'<div class="ex"><div class="n">'+(SESS.n>1?'<small>'+esc(SESS.names[p])+' : </small>':'')+lineOf(x,true)+'</div>'+infoBtn(x,r)+(canSwap&&infoBtn(x,r)?'<button class="ib" data-sw="'+i+','+p+'">🔄</button>':'')+'</div>').join('');
+}
+function rowHead(r,i){
+  const n=i+1;
+  switch(r.c){
+    case 'Circuit':return n+' · '+(r.loop?'Boucle '+r.loop+' · tour '+r.rd:'Circuit');
+    case 'Pyramide':return n+' · Pyramide · palier '+r.lvl+'/'+r.nl+' · exercice '+r.ex+'/'+r.ne;
+    case 'Tabata':return n+' · Tabata · bloc '+r.blk+'/'+r.nb+' · série '+r.set+'/'+r.ns;
+    case 'EMOM':return n+' · EMOM · minute '+r.min+'/'+r.nm;
+    case 'AMRAP':return n+' · AMRAP · '+Math.round(r.d/60)+' min';
+    case 'Séries':return n+' · Exercice '+r.ex+'/'+r.ne+' · série '+r.set+'/'+r.ns;
+    default:return n+' · '+esc(r.c);
+  }
+}
+const catCls=c=>c===WARM?'warm':c===COOL?'cool':['Circuit','Pyramide','Tabata','EMOM','AMRAP','Séries'].includes(c)?'Circuit':c.split(' ')[0];
+const durTxt=sec=>sec<90?sec+' s':fmtMin(sec);
+function who(r,noRp){
+  const f=x=>(!noRp&&x.rp?x.rp+' × ':'')+esc(x.n);
+  if(r.amrap)return r.amrap.map(f).join(' · ');
+  if(SESS.n===1||r.e.length===1)return f(r.e[0]);
+  if(isAll(r))return (SESS.n>1?'<small>Tous : </small>':'')+f(r.e[0]);
+  return r.e.map((x,p)=>'<small>'+esc(SESS.names[p])+' : </small>'+f(x)).join(' · ');
+}
+const rc=(cls,text,right)=>'<div class="rc"><span class="dot '+cls+'"></span><div class="rt">'+text+'</div>'+(right?'<div class="rd">'+right+'</div>':'')+'</div>';
+const rblock=(title,sub,body)=>'<div class="card"><div class="rh"><b>'+title+'</b>'+(sub?'<span class="mu">'+sub+'</span>':'')+'</div>'+body+'</div>';
+const DESC=new Set();let PK=null;
+const keyOf=x=>x.g||x.n;
+const knownEx=k=>!!(DATA.guide[k]||S.exAdd[k]||S.exOver[k]);
+function aBtn(x,ri,p,am){
+  const k=keyOf(x),r=SESS.rows[ri],kn=knownEx(k),can=kn&&r.c!==WARM&&r.c!==COOL&&catsOf(k).some(c=>CATS.includes(c));
+  let h=kn?'<button class="mb" data-ds="'+esc(k)+'" aria-label="Description">ℹ︎</button>':'';
+  if(can){const ref=(am?'a':'r')+':'+ri+','+p;h+='<button class="mb" data-rd="'+ref+'" aria-label="Changer au hasard">🎲</button><button class="mb" data-ch="'+ref+'" aria-label="Choisir un exercice">☰</button>'}
+  return h?'<div class="act">'+h+'</div>':'';
+}
+function exItem(cls,x,ri,p,right,num,am,whoHtml){
+  const k=keyOf(x);
+  return '<div class="rc"><span class="dot '+cls+'"></span><div class="rt"><div>'+(num||'')+(x.rp?x.rp+' × ':'')+'<b>'+esc(dn(x))+'</b>'+(x.m?' <span class="mt">('+esc(x.m)+')</span>':'')+'</div>'+(whoHtml?'<div class="who">'+whoHtml+'</div>':'')+'</div>'+(right?'<div class="rd">'+right+'</div>':'')+aBtn(x,ri,p,am)+'</div>'+(DESC.has(k)?'<div class="ds">'+esc(guide(k).d||'Pas de description.')+'</div>':'');
+}
+const whoP=p=>'<span style="color:'+PCOLS[p%4]+'">'+esc(SESS.names[p])+'</span>';
+function rowBlock(r,ri,cls,right,num){
+  if(SESS.n===1||r.e.length===1||isAll(r))return exItem(cls,r.e[0],ri,0,right,num||'');
+  let h='<div class="rc"><span class="dot '+cls+'"></span><div class="rt">'+(num||'')+'<span class="mt">chacun son exercice</span></div>'+(right?'<div class="rd">'+right+'</div>':'')+'</div>';
+  r.e.forEach((x,p)=>{h+=exItem(cls,x,ri,p,'','',false,whoP(p))});
+  return h;
+}
+const sigOf=r=>r.e.map(x=>x.n).join('|');
+function recap(){
+  const rows=SESS.rows,out=[],idx=rows.map((r,i)=>i);
+  const warm=idx.filter(i=>rows[i].c===WARM),cool=idx.filter(i=>rows[i].c===COOL),main=idx.filter(i=>rows[i].c!==WARM&&rows[i].c!==COOL);
+  const tt=a=>sumT(a.map(i=>rows[i]));
+  if(warm.length)out.push(rblock('Échauffement',fmtMin(tt(warm)),warm.map(i=>rowBlock(rows[i],i,'warm',durTxt(rows[i].d))).join('')));
+  if(main.length){
+    const m=rows[main[0]].c;let body='';
+    const uniq=(arr,keyf)=>{const seen=new Set();return arr.filter(i=>{const k=keyf(rows[i]);if(seen.has(k))return false;seen.add(k);return true})};
+    if(m==='Circuit'){
+      const r0=rows[main[0]],ci=SESS.info&&SESS.info.circuit;
+      const fromRows=[...new Set(main.flatMap(i=>rows[i].e.map(x=>x.n)))];let sts=ci&&ci.stations?ci.stations.filter(n=>n!=='—'):fromRows;if(sts.some(n=>!fromRows.includes(n)))sts=fromRows;
+      const loops=ci?ci.loops:Math.max(...main.map(i=>rows[i].loop||1));
+      body=sts.map((n,k)=>{
+        let ri=-1,p=-1;for(const i of main){const q=rows[i].e.findIndex(x=>x.n===n);if(q>=0){ri=i;p=q;break}}
+        if(ri<0)return '';
+        const st=r0.e.findIndex(x=>x.n===n);
+        return exItem('Circuit',rows[ri].e[p],ri,p,'',(k+1)+'. ',false,SESS.n>1?(st>=0?'Départ : '+whoP(st):'<span style="color:var(--mu);font-weight:500">libre au départ</span>'):'');
+      }).join('')+'<div class="mu rn">'+sts.length+' exercices × '+loops+' boucle'+(loops>1?'s':'')+' · effort '+r0.d+' s / repos '+r0.r+' s'+(SESS.n>1?' · ensuite on tourne : chacun prend l\'exercice du précédent':'')+'</div>';
+    }else if(m==='Tabata'){
+      body=[...new Set(main.map(i=>rows[i].blk))].map(b=>{
+        const rs=main.filter(i=>rows[i].blk===b);let h='<div class="mu rn" style="margin:8px 0 0">Bloc '+b+'</div>';
+        uniq(rs,sigOf).forEach(i=>{const cnt=rs.filter(j=>sigOf(rows[j])===sigOf(rows[i])).length;h+=rowBlock(rows[i],i,'Circuit',cnt+' × '+rows[i].d+' s')});return h}).join('')+'<div class="mu rn">Repos '+rows[main[0]].r+' s entre les séries</div>';
+    }else if(m==='EMOM'){
+      body=uniq(main,sigOf).map((i,n)=>rowBlock(rows[i],i,'Circuit','',(n+1)+'. ')).join('')+'<div class="mu rn">'+main.length+' minutes : un exercice par minute, en rotation. Le reste de la minute = repos.</div>';
+    }else if(m==='AMRAP'){
+      body=rows[main[0]].amrap.map((x,k)=>exItem('Circuit',x,main[0],k,'','',true)).join('')+'<div class="mu rn">Maximum de tours en '+Math.round(rows[main[0]].d/60)+' min</div>';
+    }else if(m==='Séries'){
+      body=uniq(main,r=>r.ex).map(i=>{const rs=main.filter(j=>rows[j].ex===rows[i].ex);return rowBlock(rows[i],i,'Circuit',rs.length+' × '+rows[i].e[0].rp+' rép.')}).join('')+'<div class="mu rn">Repos '+Math.max(...main.map(i=>rows[i].r))+' s entre les séries</div>';
+    }else if(m==='Pyramide'){
+      const lv=[...new Set(main.map(i=>rows[i].lvl))].map(l=>rows[main.find(i=>rows[i].lvl===l)].val);
+      body=uniq(main,r=>r.ex).map(i=>rowBlock(rows[i],i,'Circuit','')).join('')+'<div class="mu rn">Paliers : '+lv.join(' → ')+' '+rows[main[0]].unit+(rows[main[0]].r?' · repos '+rows[main[0]].r+' s':'')+'</div>';
+    }else body=main.map((i,n)=>rowBlock(rows[i],i,catCls(rows[i].c),rows[i].d+' s'+(rows[i].r?' <span class="mu">+ '+rows[i].r+'</span>':''),'<span class="num">'+(n+1)+'</span>')).join('');
+    out.push(rblock({Circuit:'Circuit',Tabata:'Tabata',EMOM:'EMOM',AMRAP:'AMRAP',Séries:'Séries',Pyramide:'Pyramide'}[m]||'Séance',fmtMin(tt(main)),body));
+  }
+  if(cool.length){
+    const gs=[];cool.forEach(i=>{const x=rows[i].e[0],g=x.g||x.n,l=gs[gs.length-1];if(l&&l.g===g){l.sides++;l.d+=rows[i].d}else gs.push({g,sides:1,d:rows[i].d,ri:i,x})});
+    out.push(rblock('Retour au calme',fmtMin(tt(cool)),gs.map(o=>exItem('cool',Object.assign({},o.x,{n:o.g,g:o.g}),o.ri,0,durTxt(o.d)+(o.sides>1?' <span class="mu">(2 côtés)</span>':''))).join('')));
+  }
+  return out.join('');
+}
+function vSeance(){
+  if(!SESS)return '<div class="card"><p>Aucune séance pour le moment.</p><p class="mu">Règle les options dans l\'onglet <b>Réglages</b>, puis appuie sur <b>Générer la séance</b>. Tu peux aussi ouvrir une séance depuis <b>⭐ Favoris</b> ou l\'<b>Historique</b>.</p></div>';
+  const t=total(SESS),sec=c=>SESS.rows.filter(r=>r.c===c).reduce((a,r)=>a+r.d+r.r,0),w=sec(WARM),cl=sec(COOL);
+  const mats=new Set();SESS.rows.forEach(r=>cellsOf(r).forEach(x=>x.m&&x.m.split(' + ').forEach(i=>mats.add(i))));
+  const cfl=SESS.rows.filter(r=>rowConflicts(r).length).length;
+  let h='<div class="card"><div class="sum"><span class="pill">⏱ '+fmtMin(t)+'</span>'+(SESS.label?'<span class="pill">'+esc(SESS.label)+'</span>':'')+'<span class="pill">'+SESS.rows.length+' créneaux</span>'+(w?'<span class="pill">Échauffement '+fmtMin(w)+'</span>':'')+(cl?'<span class="pill">Retour au calme '+fmtMin(cl)+'</span>':'')+'<span class="pill">'+SESS.n+' participant'+(SESS.n>1?'s':'')+'</span></div>';
+  h+='<div class="mu" style="font-size:.85rem">Matériel à prévoir : '+(mats.size?esc([...mats].join(', ')):'aucun')+'</div>';
+  if(SESS.info&&SESS.info.warn)SESS.info.warn.forEach(x=>h+='<div class="mu" style="font-size:.82rem;margin-top:4px">'+esc(x)+'</div>');
+  if(cfl)h+='<div class="warnb" style="margin-top:4px">⚠ Matériel en double sur '+cfl+' créneau'+(cfl>1?'x':'')+'.</div>';
+  h+='</div>';
+  return h+recap();
+}
+function numField(k,label,min,max){return '<div><label class="f">'+label+'</label><input type="number" inputmode="numeric" min="'+min+'" max="'+max+'" data-k="'+k+'" value="'+S[k]+'"></div>'}
+function selField(k,label,opts){return '<div><label class="f">'+label+'</label><select data-k="'+k+'">'+opts.map(o=>'<option'+(String(S[k])===String(o)?' selected':'')+'>'+esc(o)+'</option>').join('')+'</select></div>'}
+function modeFields(){
+  const mt=[10,15,20,25,30,40,45,50,60,75,90],r=(a,b,st,k)=>wheelVals(a,b,st,S[k]);
+  switch(S.mode){
+    case 'classic':return wrow(wf('dureeTot','Durée totale (min)',mt));
+    case 'circuit':{
+      let h='<div class="chips" style="margin-top:10px">'+[['loops','Nombre de boucles'],['time','Durée cible']].map(o=>'<button class="chip'+(S.cirBy===o[0]?' on':'')+'" data-cir="'+o[0]+'">'+o[1]+'</button>').join('')+'</div>';
+      if(S.cirBy==='time'){
+        const pf=profil(),w=S.warmOn?sumT(warmup()):0,c=S.coolOn?autoCool(S.dureeTot*60):0,pl=circuitPlan(Math.round(S.dureeTot*60)-w-c,pf.e,pf.r);
+        h+=wrow(wf('dureeTot','Durée cible (min)',mt),wf('nSt','Exercices (0 = auto)',r(0,12,1,'nSt')),wf('loopRest','Pause entre boucles (s)',r(0,300,5,'loopRest')))+'<div class="mu" style="font-size:.88rem;margin-top:8px">→ '+pl.st+' exercices × '+pl.L+' boucle'+(pl.L>1?'s':'')+' ≈ '+fmtMin(pl.tot+w+c)+' au total</div>';
+      }else h+=wrow(wf('loops','Boucles',r(1,20,1,'loops')),wf('nSt','Exercices (0 = auto)',r(0,12,1,'nSt')),wf('loopRest','Pause entre boucles (s)',r(0,300,5,'loopRest')));
+      return h}
+    case 'pyramide':{
+      const isR=S.pyMode==='Répétitions',ch='<div class="chips" style="margin-top:10px">'+['Temps','Répétitions'].map(m=>'<button class="chip'+(S.pyMode===m?' on':'')+'" data-pym="'+m+'">'+m+'</button>').join('')+'</div>';
+      const u=isR?'rép.':'s',a=[wf('pyEx','Exercices par palier',[1,2,3,4]),wf('pyMin','Départ ('+u+')',isR?r(1,50,1,'pyMin'):r(5,300,5,'pyMin')),wf('pyMax','Sommet ('+u+')',isR?r(1,100,1,'pyMax'):r(5,600,5,'pyMax'))],
+        b=[wf('pyStep','Pas ('+u+')',isR?r(1,20,1,'pyStep'):r(5,60,5,'pyStep')),wf('pyRest','Repos (s)',r(0,300,5,'pyRest'))];
+      if(isR)b.push(wf('rpSec','Secondes par rép. (estim.)',r(1,10,1,'rpSec')));
+      return ch+wrow(...a)+wrow(...b)}
+    case 'tabata':return wrow(wf('tabBlocks','Blocs',r(1,10,1,'tabBlocks')),wf('tabEx','Exercices par bloc',[1,2]),wf('tabSets','Séries par bloc',r(2,16,1,'tabSets')))+wrow(wf('tabEff','Effort (s)',r(5,90,5,'tabEff')),wf('tabRep','Repos (s)',r(0,60,5,'tabRep')),wf('tabRest','Repos entre blocs (s)',r(0,300,10,'tabRest')));
+    case 'emom':return wrow(wf('emomMin','Durée (minutes)',r(2,60,1,'emomMin')),wf('emomEx','Exercices en rotation',[1,2,3,4]),wf('emomReps','Répétitions par minute',r(1,100,1,'emomReps')));
+    case 'amrap':return wrow(wf('amrapMin','Durée (minutes)',r(2,60,1,'amrapMin')),wf('amrapEx','Exercices par tour',[2,3,4,5,6]),wf('amrapReps','Répétitions par exercice',r(1,100,1,'amrapReps')));
+    default:return wrow(wf('rpEx','Exercices',r(1,12,1,'rpEx')),wf('rpSets','Séries',r(1,10,1,'rpSets')),wf('rpReps','Répétitions',r(1,100,1,'rpReps')),wf('rpRest','Repos (s)',r(0,300,5,'rpRest')))+wrow(wf('rpSec','Secondes par rép. (estim.)',r(1,10,1,'rpSec')));
+  }
+}
+const FOLDS=['fmt','types','part','warm','cool','eff','lvl','mat','snd','data'];
+function sec(key,title,summary,body,tg){
+  const f=!!S.fold[key];
+  return '<div class="card"><div style="display:flex;align-items:center;gap:10px"><button class="fold" data-fold="'+key+'" aria-expanded="'+(!f)+'"><span>'+title+(f&&summary?' <small>· '+esc(summary)+'</small>':'')+'</span><span>'+(f?'▸':'▾')+'</span></button>'+(tg?'<button class="sw'+(tg.on?' on':'')+'" data-tg="'+tg.k+'" aria-label="activer / désactiver"></button>':'')+'</div>'+(f?'':'<div style="margin-top:10px">'+body+'</div>')+'</div>';
+}
+function wheelVals(a,b,step,cur){const v=[];for(let x=a;x<=b;x+=step)v.push(x);if(!v.includes(cur))v.push(cur);return v.sort((x,y)=>x-y)}
+const WI=44;
+function wheel(id,label,vals,cur,attr){return '<div class="wh"><div class="whl">'+label+'</div><div class="whw"><div class="whs" '+(attr||'data-wh="'+id+'"')+'><div class="whp"></div>'+vals.map(v=>'<div class="whi'+(v===cur?' on':'')+'" data-v="'+v+'">'+v+'</div>').join('')+'<div class="whp"></div></div><div class="whm"></div></div></div>'}
+const wf=(key,label,vals)=>wheel(key,label,vals,S[key],'data-wk="'+key+'"');
+const wrow=(...w)=>'<div class="wrow">'+w.join('')+'</div>';
+function initWheels(){document.querySelectorAll('.whs').forEach(el=>{const it=[...el.querySelectorAll('.whi')],i=Math.max(0,it.findIndex(x=>x.classList.contains('on')));el.scrollTop=i*WI})}
+let whT=null;
+document.addEventListener('scroll',e=>{
+  const el=e.target;if(!el||!el.classList||!el.classList.contains('whs'))return;
+  clearTimeout(el._t);el._t=setTimeout(()=>{
+    if(!el.isConnected)return;
+    const it=el.querySelectorAll('.whi'),i=Math.max(0,Math.min(it.length-1,Math.round(el.scrollTop/WI))),v=+it[i].dataset.v;
+    it.forEach((x,k)=>x.classList.toggle('on',k===i));
+    const wk=el.dataset.wk;
+    if(wk){if(S[wk]===v)return;S[wk]=v;save();render();return}
+    const pf=S.profiles.find(x=>x.n===S.profil);if(!pf)return;
+    if(el.dataset.wh==='we'){if(pf.e===v)return;pf.e=v}else if(el.dataset.wh==='wr'){if(pf.r===v)return;pf.r=v}else return;
+    save();
+  },120);
+},true);
+function vReglages(){
+  const md=MODES.find(m=>m[0]===S.mode),pr=profil();
+  let h='<div class="row2" style="margin:2px 0 -2px"><button class="btn sec sm" data-foldall="1">▸ Tout réduire</button><button class="btn sec sm" data-foldall="0">▾ Tout déplier</button></div>';
+  h+=sec('fmt','Format de séance',md[1],'<div class="chips">'+MODES.map(m=>'<button class="chip'+(S.mode===m[0]?' on':'')+'" data-mode="'+m[0]+'">'+m[1]+'</button>').join('')+'</div><div class="mu" style="font-size:.82rem;margin-top:8px">'+esc(md[2])+'</div>'+modeFields());
+  h+=sec('types','Parties travaillées',typesLabel(),'<div class="chips"><button class="chip'+(S.types.length>=CATS.length?' on':'')+'" data-tpall="1">Tout</button>'+CATS.map(c=>'<button class="chip'+(S.types.includes(c)?' on':'')+'" data-tp="'+c+'">'+c+'</button>').join('')+'</div><div class="mu" style="font-size:.82rem;margin-top:8px">Une seule partie, plusieurs, ou tout : les parties choisies alternent dans la séance.</div>');
+  let pb='<div class="chips">'+[1,2,3,4].map(n=>'<button class="chip'+(S.nbJ===n?' on':'')+'" data-nj="'+n+'">'+n+'</button>').join('')+'</div>';
+  if(S.nbJ>1){pb+='<div class="row2" style="margin-top:10px">';for(let i=0;i<S.nbJ;i++)pb+='<div><label class="f">Prénom '+(i+1)+'</label><input type="text" data-nm="'+i+'" value="'+esc(S.names[i])+'" placeholder="Joueur '+(i+1)+'"></div>';pb+='</div>';
+    if(S.mode!=='circuit')pb+='<div class="chips" style="margin-top:10px">'+[[true,'Même exercice pour tous'],[false,'Exercices différents']].map(o=>'<button class="chip'+(S.sameEx===o[0]?' on':'')+'" data-same="'+o[0]+'">'+o[1]+'</button>').join('')+'</div><div class="mu" style="font-size:.8rem;margin-top:6px">'+(S.sameEx?'Seuls les exercices réalisables par tout le monde en même temps (matériel en assez d\'exemplaires) sont proposés.':'Chacun a son exercice ; le matériel est réparti sans conflit.')+'</div>'}
+  h+=sec('part','Participants',S.nbJ+' participant'+(S.nbJ>1?'s':''),pb);
+  h+=sec('warm','Échauffement',S.warmOn?S.echType+' · '+S.echMin+' min':'désactivé',S.warmOn?'<div class="row2">'+selField('echType','Type',ECH_TYPES.slice(1))+selField('echMin','Durée (min)',[2,3,4,5,8,10,15])+'</div><div class="mu" style="font-size:.8rem;margin-top:6px">Vélo / rameur / corde : un seul bloc continu, sans repos.</div>':'<div class="mu" style="font-size:.88rem">Désactivé. Active l\'interrupteur pour ajouter un échauffement avant la séance.</div>',{k:'warmOn',on:S.warmOn});
+  const est=(S.mode==='classic'||(S.mode==='circuit'&&S.cirBy==='time'))?' ≈ '+fmtMin(autoCool(S.dureeTot*60)):'';
+  h+=sec('cool','Retour au calme / étirements',S.coolOn?'durée automatique'+est:'désactivé',S.coolOn?'<div class="mu" style="font-size:.88rem">La durée s\'adapte automatiquement à la séance (de 2 à 10 minutes) et les étirements visent les parties travaillées ('+esc(coolFocusAuto())+').'+(est?'<br>Pour cette séance :'+est+'.':'')+'</div>':'<div class="mu" style="font-size:.88rem">Désactivé. Active l\'interrupteur pour terminer par des étirements.</div>',{k:'coolOn',on:S.coolOn});
+  if(S.mode==='classic'||S.mode==='circuit'){
+    const pi=S.profiles.findIndex(p=>p.n===S.profil),pf=S.profiles[pi>=0?pi:1];
+    let eb='<div class="chips">'+S.profiles.map(p=>'<button class="chip'+(p.n===S.profil?' on':'')+'" data-pf="'+esc(p.n)+'">'+esc(p.n)+'</button>').join('')+'</div>';
+    eb+=wrow(wheel('we','Effort (s)',wheelVals(5,180,5,pf.e),pf.e),wheel('wr','Repos (s)',wheelVals(0,180,5,pf.r),pf.r),S.mode==='classic'?wf('bonus','Cardio : + secondes',wheelVals(0,60,5,S.bonus)):'')+'<div class="mu" style="font-size:.8rem;margin-top:6px">Fais défiler les molettes pour régler le profil sélectionné.</div>';
+    if(pi>=4)eb+='<div style="margin-top:10px"><label class="f">Nom du profil</label><input type="text" data-pn="'+pi+'" value="'+esc(pf.n)+'"></div>';
+    h+=sec('eff','Temps d\'effort et de repos',S.profil+' · '+pr.e+' s / '+pr.r+' s',eb);
+  }
+  h+=sec('lvl','Difficulté des exercices proposés',S.levels.join(' + '),'<div class="chips">'+LEVELS.map(l=>'<button class="chip'+(S.levels.includes(l)?' on':'')+'" data-lv="'+l+'">'+l+'</button>').join('')+'</div><div class="mu" style="font-size:.8rem;margin-top:6px">Tu peux changer la difficulté d\'un exercice dans l\'onglet Guide (✏️).</div>');
+  let mb='<div class="chips">'+MATMODES.map(m=>'<button class="chip'+(S.matMode===m?' on':'')+'" data-mm="'+m+'">'+m+'</button>').join('')+'</div><div style="margin-top:10px">';
+  Object.keys(S.mat).forEach(k=>{const e=S.mat[k];mb+='<div class="mat" style="grid-template-columns:1fr auto 64px 40px"><span>'+esc(k)+'</span><button class="sw'+(e.ok?' on':'')+'" data-mt="'+esc(k)+'" aria-label="disponible"></button><input type="number" inputmode="numeric" min="1" max="10" data-mq="'+esc(k)+'" value="'+e.q+'"><button class="ib" data-dm="'+esc(k)+'" aria-label="supprimer">🗑</button></div>'});
+  mb+='<button class="btn sec sm" data-a="addmat" style="margin-top:6px">➕ Ajouter du matériel</button><div class="mu" style="font-size:.8rem;margin-top:8px">Interrupteur = disponible · nombre = exemplaires utilisables en même temps. Le tapis n\'est pas compté comme « matériel » pour les modes sans matériel / matériel uniquement.</div></div>';
+  h+=sec('mat','Matériel',S.matMode+' · '+Object.keys(S.mat).length+' éléments',mb);
+  h+=sec('snd','Son',S.sound?'Bips « '+S.snd+' »':'muet','<div class="chips"><button class="chip'+(S.sound?' on':'')+'" data-snd="1">Bips activés</button><button class="chip'+(!S.sound?' on':'')+'" data-snd="0">Muet</button></div><label class="f" style="margin-top:10px">Musique en arrière-plan</label><div class="chips"><button class="chip'+(S.mix?' on':'')+'" data-mix="1">Garder ma musique</button><button class="chip'+(!S.mix?' on':'')+'" data-mix="0">Bips prioritaires</button></div><div class="mu" style="font-size:.8rem;margin:6px 0 4px">'+(S.mix?"Les bips se mélangent à ta musique, qui continue de jouer. Sur iPhone, ils sont coupés si le mode silencieux est activé.":"La musique se met en pause pendant la séance et les bips passent même en mode silencieux.")+'</div><label class="f" style="margin-top:10px">Type de bips</label><div class="chips">'+Object.keys(THEMES).map(n=>'<button class="chip'+(S.snd===n?' on':'')+'" data-snt="'+n+'">'+n+'</button>').join('')+'</div><button class="btn sec sm" style="margin-top:8px" data-a="testsnd">🔊 Tester ce son</button><div class="mu" style="font-size:.8rem;margin-top:6px">Les bips sont réglés au maximum. Monte aussi le volume média du téléphone.</div>');
+  h+=sec('data','Données','sauvegarde, réinitialisation','<button class="btn sec" data-a="backup">💾 Sauvegarde / restauration</button><button class="btn sec" style="margin-top:8px" data-a="reset">Réinitialiser tous les réglages</button>');
+  return h;
+}
+let GQ='',GC='',GL='',GM='',GR=false;
+function allEquip(){const set=new Set(Object.keys(S.mat));ix().names.forEach(n=>parseMat(guide(n).m).forEach(x=>set.add(x)));return [...set]}
+function vGuide(){
+  let h='<div class="card"><input type="text" id="gq" placeholder="Rechercher un exercice…" value="'+esc(GQ)+'"><div class="chips" style="margin-top:8px">'+['',...ALLCATS].map(c=>'<button class="chip'+(GC===c?' on':'')+'" data-gc="'+esc(c)+'">'+(c||'Tous')+'</button>').join('')+'</div><div class="chips" style="margin-top:6px">'+['',...LEVELS].map(l=>'<button class="chip'+(GL===l?' on':'')+'" data-gl="'+l+'">'+(l||'Tous niveaux')+'</button>').join('')+'<button class="chip'+(GR?' on':'')+'" data-gr="1">Retirés ('+S.excluded.length+')</button></div><div style="margin-top:8px"><label class="f">Matériel</label><select data-gm="1"><option value=""'+(GM===''?' selected':'')+'>Tous les matériels</option><option value="__none"'+(GM==='__none'?' selected':'')+'>Sans matériel</option>'+allEquip().map(m=>'<option value="'+esc(m)+'"'+(GM===m?' selected':'')+'>'+esc(m)+'</option>').join('')+'</select></div><button class="btn sec sm" style="margin-top:8px" data-ed="">➕ Ajouter un exercice</button></div>';
+  const q=GQ.toLowerCase();let n=0;
+  const names=ix().names.filter(x=>{const rem=S.excluded.includes(x);if(GR!==rem)return false;const g=guide(x);return (!GC||catsOf(x).includes(GC))&&(!GL||g.l===GL)&&(!GM||(GM==='__none'?!hasEquip(x):parseMat(g.m).includes(GM)))&&(!q||x.toLowerCase().includes(q)||(g.d||'').toLowerCase().includes(q))});
+  names.forEach(x=>{const g=guide(x);h+='<div class="gcard"><div style="display:flex;justify-content:space-between;gap:8px"><div><b>'+esc(x)+'</b> <span class="lv '+g.l+'">'+g.l+'</span>'+(isPerso(x)?'<span class="badge">perso</span>':'')+'<div class="mu" style="font-size:.85rem">'+esc(catsOf(x).join(' · '))+' · '+esc(matDisp(x)||'sans matériel')+'</div></div>'+(GR?'<button class="ib" data-rs="'+esc(x)+'">↩︎</button>':'<button class="ib" data-ed="'+esc(x)+'">✏️</button>')+'</div><div style="margin-top:4px;font-size:.92rem">'+esc(g.d)+'</div></div>';n++});
+  return h+(n?'':'<div class="card mu">Aucun résultat.</div>');
+}
+function vFav(){
+  let h='<div class="card mu" style="font-size:.88rem">Enregistre une séance qui te plaît avec le bouton ⭐ (onglet Séance) : tu pourras la relancer à l\'identique.</div>';
+  if(!FAV.length)return h+'<div class="card mu">Aucune séance enregistrée.</div>';
+  FAV.forEach(f=>{const s=f.sess,d=new Date(f.date);h+='<div class="card"><b>'+esc(f.name)+'</b><div class="sum"><span class="pill">⏱ '+fmtMin(total(s))+'</span><span class="pill">'+s.n+' participant'+(s.n>1?'s':'')+'</span><span class="pill">'+s.rows.length+' créneaux</span><span class="pill">'+d.toLocaleDateString('fr-FR')+'</span></div><div class="row2"><button class="btn ok sm" data-fr="'+f.id+'">▶ Lancer</button><button class="btn sec sm" data-fo="'+f.id+'">Ouvrir</button></div><div class="row2" style="margin-top:8px"><button class="btn sec sm" data-fn="'+f.id+'">✏️ Renommer</button><button class="btn sec sm" data-fd="'+f.id+'">🗑 Supprimer</button></div></div>'});
+  return h;
+}
+function vHisto(){
+  const st=histStats();
+  let h='<div class="card"><h2>Mes séances</h2><div class="sum"><span class="pill">'+st.n+' terminée'+(st.n>1?'s':'')+'</span><span class="pill">⏱ '+fmtMin(st.time)+' au total</span><span class="pill">7 derniers jours : '+st.week+'</span><span class="pill">🔥 Série : '+st.streak+' jour'+(st.streak>1?'s':'')+'</span></div></div>';
+  if(!HIST.length)return h+'<div class="card mu">Aucune séance pour le moment. Elles s\'enregistrent automatiquement quand tu lances le chrono.</div>';
+  HIST.forEach(x=>{const d=new Date(x.date);h+='<div class="card"><div style="display:flex;justify-content:space-between;gap:8px"><b>'+esc(x.label)+'</b><span class="lv '+(x.finished?'Simple':'Intermédiaire')+'">'+(x.finished?'terminée':'arrêtée')+'</span></div><div class="mu" style="font-size:.85rem">'+d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})+' · '+d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})+'</div><div class="sum"><span class="pill">⏱ '+fmtMin(x.done)+' / '+fmtMin(x.planned)+'</span><span class="pill">'+x.n+' participant'+(x.n>1?'s':'')+'</span>'+(x.rounds?'<span class="pill">'+x.rounds+' tours</span>':'')+(!x.finished&&x.rowsTotal?'<span class="pill">'+x.rowsDone+'/'+x.rowsTotal+' créneaux faits</span>':'')+(x.rating?'<span class="pill">'+'★'.repeat(x.rating)+'</span>':'')+'</div><div class="row2"><button class="btn sec sm" data-ho="'+x.id+'">↻ Refaire</button><button class="btn sec sm" data-hf="'+x.id+'">⭐ Favori</button></div><button class="btn sec sm" style="margin-top:8px" data-hd="'+x.id+'">🗑 Supprimer</button></div>'});
+  return h+'<div class="card"><button class="btn sec" data-a="hclear">Effacer tout l\'historique</button></div>';
+}
+['gesturestart','gesturechange','gestureend'].forEach(ev=>document.addEventListener(ev,e=>e.preventDefault()));
+document.addEventListener('dblclick',e=>{if(!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))e.preventDefault()},{passive:false});
+document.addEventListener('click',e=>{
+  if(e.target.id==='modal'){CB=null;closeModal();return}
+  const wi=e.target.closest('.whi');
+  if(wi){const sc=wi.parentNode,idx=[...sc.querySelectorAll('.whi')].indexOf(wi);sc.scrollTo({top:idx*WI,behavior:'smooth'});return}
+  const t=e.target.closest('button,input[type=checkbox]');if(!t)return;
+  const d=t.dataset;
+  if(d.tab){TAB=d.tab;render();window.scrollTo(0,0)}
+  else if(d.a==='gen'){SESS=generate();save();TAB='seance';render();window.scrollTo(0,0)}
+  else if(d.a==='run'){startRun()}
+  else if(d.a==='close'){CB=null;closeModal()}
+  else if(d.a==='cfyes'){const f=CB;CB=null;closeModal();if(f)f()}
+  else if(d.a==='ask'){askSave()}
+  else if(d.a==='favsave'){favSave()}
+  else if(d.a==='reset'){askConfirm('Réinitialiser tous les réglages (y compris exercices et matériel personnalisés) ?',()=>{S=mergeSettings({});inval();save();render()})}
+  else if(d.a==='backup'){backup()}
+  else if(d.a==='bkcopy'){const b=$('#bk');b.select();try{navigator.clipboard.writeText(b.value)}catch(x){document.execCommand&&document.execCommand('copy')}}
+  else if(d.a==='bkimp'){bkImport()}
+  else if(d.a==='addmat'){addMat()}
+  else if(d.a==='eqsave'){saveMat()}
+  else if(d.a==='hclear'){askConfirm('Effacer tout l\'historique ?',()=>{HIST=[];saveHist();render()})}
+  else if(d.a==='testsnd'){testSnd()}
+  else if(d.snt){S.snd=d.snt;save();render();unlockAudio();snd('work')}
+  else if(d.a==='edsave'){edSave()}
+  else if(d.a==='eddel'){askConfirm(ED.custom?'Supprimer cet exercice ?':'Retirer cet exercice de la liste ? (tu pourras le rétablir)',edDelete)}
+  else if(d.a==='edreset'){delete S.exOver[ED.name];inval();save();closeModal();render()}
+  else if(d.ed!==undefined){editEx(d.ed===''?null:d.ed)}
+  else if(d.ec){const i=ED.cats.indexOf(d.ec);if(i>=0)ED.cats.splice(i,1);else ED.cats.push(d.ec);drawEd()}
+  else if(d.el){ED.lv=d.el;drawEd()}
+  else if(d.em){const i=ED.items.indexOf(d.em);if(i>=0)ED.items.splice(i,1);else ED.items.push(d.em);drawEd()}
+  else if(d.rs){S.excluded=S.excluded.filter(x=>x!==d.rs);if(!S.excluded.length)GR=false;inval();save();render()}
+  else if(d.gr){GR=!GR;render()}
+  else if(d.ds){if(DESC.has(d.ds))DESC.delete(d.ds);else DESC.add(d.ds);render()}
+  else if(d.rd){const am=d.rd[0]==='a',ab=d.rd.slice(2).split(',').map(Number);if(am)swapAm(ab[0],ab[1]);else swapEx(ab[0],ab[1])}
+  else if(d.ch){openPicker(d.ch)}
+  else if(d.pk){if(PK){if(PK.am)amApply(PK.ri,PK.p,d.pk);else swapApply(PK.ri,PK.p,d.pk);PK=null;save();closeModal();render()}}
+  else if(d.pkall){PK.all=!PK.all;drawPicker()}
+  else if(d.sk){S[d.sk]=!S[d.sk];save();render()}
+  else if(d.view){S.view=d.view;save();render()}
+  else if(d.tp){const i=S.types.indexOf(d.tp);if(i>=0){if(S.types.length>1)S.types.splice(i,1)}else S.types.push(d.tp);S.types=CATS.filter(c=>S.types.includes(c));save();render()}
+  else if(d.tpall){S.types=CATS.slice();save();render()}
+  else if(d.tg){S[d.tg]=!S[d.tg];if(d.tg==='warmOn'&&S.warmOn){if(!(S.echMin>0))S.echMin=5;if(S.echType==='Aucun')S.echType='Vélo'}save();render()}
+  else if(d.pf){S.profil=d.pf;save();render()}
+  else if(d.cir){S.cirBy=d.cir;save();render()}
+  else if(d.pym){S.pyMode=d.pym;const r=d.pym==='Répétitions';S.pyMin=r?2:20;S.pyMax=r?10:60;S.pyStep=r?2:10;S.pyRest=r?45:20;save();render()}
+  else if(d.fold){S.fold[d.fold]=!S.fold[d.fold];save();render()}
+  else if(d.foldall!==undefined){S.fold={};if(d.foldall==='1')FOLDS.forEach(k=>S.fold[k]=true);save();render()}
+  else if(d.mode){S.mode=d.mode;save();render()}
+  else if(d.same!==undefined){S.sameEx=d.same==='true';save();render()}
+  else if(d.mix!==undefined){S.mix=d.mix==='1';save();render();unlockAudio();snd('work')}
+  else if(d.snd!==undefined){S.sound=d.snd==='1';save();render()}
+  else if(d.lv){const i=S.levels.indexOf(d.lv);if(i>=0){if(S.levels.length>1)S.levels.splice(i,1)}else S.levels.push(d.lv);save();render()}
+  else if(d.mm){S.matMode=d.mm;save();render()}
+  else if(d.mt){S.mat[d.mt].ok=!S.mat[d.mt].ok;save();render()}
+  else if(d.dm){delMat(d.dm)}
+  else if(d.nj){S.nbJ=+d.nj;save();render()}
+  else if(d.i){info(d.i)}
+  else if(d.sw){const [a,b]=d.sw.split(',').map(Number);swapEx(a,b)}
+  else if(d.sa){const [a,b]=d.sa.split(',').map(Number);swapAm(a,b)}
+  else if(d.gc!==undefined){GC=d.gc;render()}
+  else if(d.gl!==undefined){GL=d.gl;render()}
+  else if(d.fr){const f=FAV.find(x=>x.id==d.fr);if(f){SESS=clone(f.sess);save();startRun()}}
+  else if(d.fo){const f=FAV.find(x=>x.id==d.fo);if(f){SESS=clone(f.sess);save();TAB='seance';render();window.scrollTo(0,0)}}
+  else if(d.fn){const f=FAV.find(x=>x.id==d.fn);if(f){openModal('<h2>Renommer</h2><input type="text" id="fv_n" value="'+esc(f.name)+'"><div class="row2" style="margin-top:12px"><button class="btn" data-frn="'+f.id+'">OK</button><button class="btn sec" data-a="close">Annuler</button></div>')}}
+  else if(d.frn){const f=FAV.find(x=>x.id==d.frn);if(f){f.name=($('#fv_n').value||'').trim()||f.name;saveFav();closeModal();render()}}
+  else if(d.fd){const id=d.fd;askConfirm('Supprimer cette séance enregistrée ?',()=>{FAV=FAV.filter(x=>String(x.id)!==String(id));saveFav();render()})}
+  else if(d.ho){const x=HIST.find(h=>h.id==d.ho);if(x){SESS=clone(x.sess);save();TAB='seance';render();window.scrollTo(0,0)}}
+  else if(d.hf){const x=HIST.find(h=>h.id==d.hf);if(x){SESS=clone(x.sess);askSave()}}
+  else if(d.hd){const id=d.hd;askConfirm('Supprimer cette entrée ?',()=>{HIST=HIST.filter(h=>String(h.id)!==String(id));saveHist();render()})}
+});
+document.addEventListener('change',e=>{
+  const t=e.target,d=t.dataset;
+  if(t.id==='skw'){S.skipWarm=t.checked;save();return}
+  if(t.id==='skc'){S.skipCool=t.checked;save();return}
+  if(d.k){const v=t.tagName==='SELECT'&&!isNaN(t.value)&&t.value!==''?+t.value:t.value;S[d.k]=(t.type==='number')?Math.max(+t.min||0,Math.min(+t.max||999,+t.value||0)):v;
+    if(d.k==='pyMode'){const r=S.pyMode==='Répétitions';S.pyMin=r?2:20;S.pyMax=r?10:60;S.pyStep=r?2:10;S.pyRest=r?45:20}
+    save();render()}
+  else if(d.gm!==undefined){GM=t.value;render()}
+  else if(d.pe!==undefined){S.profiles[+d.pe].e=+t.value||0;save()}
+  else if(d.pr!==undefined){S.profiles[+d.pr].r=+t.value||0;save()}
+  else if(d.pn!==undefined){const i=+d.pn,old=S.profiles[i].n;S.profiles[i].n=t.value.trim()||old;if(S.profil===old)S.profil=S.profiles[i].n;save();render()}
+  else if(d.mq){S.mat[d.mq].q=Math.max(1,Math.min(10,+t.value||1));save()}
+  else if(d.nm!==undefined){S.names[+d.nm]=t.value;save()}
+});
+document.addEventListener('input',e=>{
+  const t=e.target;
+  if(t.id==='gq'){GQ=t.value;const p=t.selectionStart;render();const g=$('#gq');if(g){g.focus();g.setSelectionRange(p,p)}}
+  else if(t.id==='ed_n'&&ED)ED.name=t.value;
+  else if(t.id==='ed_d'&&ED)ED.d=t.value;
+  else if(t.id==='pk_q'&&PK){PK.q=t.value;const l=$('#pkl');if(l)l.innerHTML=pkHtml()}
+});
+/* ---------- son (volume maximal) ---------- */
+let R=null,AC=null,COMP=null,WL=null,SIL=null;
+function unlockAudio(){
+  try{
+    const mix=S.mix!==false;
+    // mix = les bips se mélangent à la musique (ne coupe rien) ; sinon les bips ont la priorité
+    if(navigator.audioSession)navigator.audioSession.type=mix?'ambient':'playback';
+    if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();COMP=AC.createDynamicsCompressor();
+      COMP.threshold.value=-24;COMP.knee.value=0;COMP.ratio.value=20;COMP.attack.value=0;COMP.release.value=.1;COMP.connect(AC.destination)}
+    AC.resume&&AC.resume();
+    if(mix){try{SIL&&SIL.pause()}catch(e){}return}
+    if(!SIL){const sr=8000,n=sr,b=new ArrayBuffer(44+n),v=new DataView(b),w=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};
+      w(0,'RIFF');v.setUint32(4,36+n,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr,true);v.setUint16(32,1,true);v.setUint16(34,8,true);w(36,'data');v.setUint32(40,n,true);
+      for(let i=0;i<n;i++)v.setUint8(44+i,128);
+      SIL=new Audio(URL.createObjectURL(new Blob([b],{type:'audio/wav'})));SIL.loop=true;SIL.setAttribute('playsinline','')}
+    const p=SIL.play();p&&p.catch&&p.catch(()=>{});
+  }catch(e){}
+}
+const PCOL={prep:'#1e3a8a',work:'#14532d',rest:'#7c2d12',warm:'#4c1d95',cool:'#115e59',end:'#0f172a',multi:'#0f172a'};
+const PHC={prep:'#3b82f6',work:'#22c55e',rest:'#f97316',warm:'#a855f7',cool:'#14b8a6'};
+const PCOLS=['#38bdf8','#fbbf24','#f472b6','#a3e635'];
+function insets(){
+  const p=document.createElement('div');p.style.cssText='position:fixed;left:0;top:0;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)';
+  document.body.appendChild(p);const c=getComputedStyle(p),o={t:parseFloat(c.paddingTop)||0,r:parseFloat(c.paddingRight)||0,b:parseFloat(c.paddingBottom)||0,l:parseFloat(c.paddingLeft)||0};p.remove();return o;
+}
+function fitTime(){
+  const run=$('#run'),t=$('#rTime'),lf=run&&run.querySelector('.lf');if(!t||!lf)return;
+  const ls=run.classList.contains('ls'),H=run.clientHeight,maxW=lf.clientWidth;if(!maxW)return;
+  const prev=t.style.fontSize;let fs=Math.round(H*(ls?.42:.19));t.style.fontSize=fs+'px';
+  if(t.scrollWidth>maxW){fs=Math.floor(fs*maxW/t.scrollWidth*.96);t.style.fontSize=fs+'px'}
+  if(prev!==t.style.fontSize&&!fitTime.busy){fitTime.busy=1;fitRg();fitTime.busy=0}
+}
+function fitRg(){
+  const run=$('#run'),rg=run&&run.querySelector('.rg'),ex=$('#rEx'),nx=$('#rNext'),ph=$('#rPhase');if(!rg||!ex||!nx)return;
+  const ls=run.classList.contains('ls'),W=run.clientWidth,H=run.clientHeight;
+  if(ph)ph.style.fontSize=Math.round(Math.max(14,Math.min(H*(ls?.05:.026),30)))+'px';
+  const base=Math.max(18,Math.min(H*(ls?.075:.04),W*(ls?.04:.085),66));
+  let k=1;const set=()=>{ex.style.fontSize=(base*k).toFixed(1)+'px';nx.style.fontSize=(base*k*.62).toFixed(1)+'px'};
+  set();let g=0;while(rg.scrollHeight>rg.clientHeight+1&&k>.28&&g++<60){k-=.03;set()}
+  const d=$('#rDesc'),ctl=run.querySelector('.ctl');
+  if(d&&ctl){d.style.fontSize=Math.round(Math.max(14,Math.min(H*(ls?.04:.022),26)))+'px';d.style.bottom=(run.clientHeight-ctl.offsetTop+8)+'px'}
+}
+function applyLayout(){
+  const el=$('#run');if(!el||el.classList.contains('hide'))return;
+  const vw=innerWidth,vh0=innerHeight,portrait=vh0>vw;
+  const sh=portrait?Math.max(screen.width,screen.height):Math.min(screen.width,screen.height);
+  const vh=(navigator.standalone===true)?Math.max(vh0,sh):vh0;
+  const rot=!!S.tv&&portrait,ls=!!S.tv||(vw>vh0&&vw>=640),ins=insets(),dir=S.rotDir===-1?-1:1;
+  el.classList.toggle('tv',!!S.tv);el.classList.toggle('rot',rot);el.classList.toggle('ls',ls);el.classList.toggle('narrow',(rot?vh:vw)<460);
+  let pad;
+  if(rot){el.style.width=vh+'px';el.style.height=vw+'px';el.style.transform=dir===1?'translateX('+vw+'px) rotate(90deg)':'translateY('+vh+'px) rotate(-90deg)';pad=dir===1?[ins.r+12,ins.b+14,ins.l+14,ins.t+14]:[ins.l+12,ins.t+14,ins.r+14,ins.b+14]}
+  else{el.style.width='';el.style.height=vh+'px';el.style.transform='';pad=[ins.t+12,ins.r+14,ins.b+14,ins.l+14]}
+  el.style.padding=pad.map(x=>Math.round(x)+'px').join(' ');
+  fitTime();fitRg();
+}
+function paintBg(cls){const c=PCOL[(cls||'').split(' ')[0]]||'';document.documentElement.style.backgroundColor=c;document.body.style.backgroundColor=c}
+window.addEventListener('resize',()=>{if(R)draw(true)});window.addEventListener('orientationchange',()=>setTimeout(()=>{if(R)draw(true)},250));
+const THEMES={
+ 'Classique':{type:'square',tick:[[1300,180]],plus:[[1600,120]],start:[[1500,200]],work:[[2000,700]],rest:[[1100,300],[1100,300,420]],end:[[1500,250],[2000,250,300],[2600,600,600]]},
+ 'Cloche':{bell:1,tick:[[880,350]],plus:[[1318,300]],start:[[1046,700]],work:[[1318,1500]],rest:[[784,900],[659,1100,380]],end:[[1046,1500],[1318,1500,250],[1568,1900,500]]},
+ 'Sifflet':{type:'sine',vib:1,tick:[[2600,130]],plus:[[2800,100]],start:[[2800,250]],work:[[3000,700]],rest:[[2500,200],[2500,200,300]],end:[[2800,200],[2800,200,300],[3200,700,600]]},
+ 'Gong':{gong:1,tick:[[1200,70,0,'wood']],plus:[[1200,70,0,'wood']],start:[[220,900]],work:[[196,2000]],rest:[[392,1000]],end:[[196,2000],[294,2000,350]]},
+ 'Arcade':{type:'square',tick:[[880,80]],plus:[[1760,90]],start:[[660,100],[990,140,110]],work:[[660,110],[880,110,120],[1320,300,240]],rest:[[1320,110],[880,110,120],[660,300,240]],end:[[660,100],[880,100,110],[1100,100,220],[1320,100,330],[1760,500,440]]},
+ 'Klaxon':{type:'sawtooth',tick:[[440,160]],plus:[[550,120]],start:[[440,250]],work:[[440,900]],rest:[[330,350],[330,350,450]],end:[[440,300],[440,300,400],[550,800,800]]},
+ 'Doux':{type:'sine',tick:[[880,160]],plus:[[1046,120]],start:[[784,250]],work:[[1175,600]],rest:[[784,300],[784,300,380]],end:[[784,250],[988,250,300],[1175,700,600]]}
+};
+function tone(f,ms,dly,th,kind){
+  const t0=AC.currentTime+(dly||0)/1000,d=ms/1000,wood=kind==='wood',decay=!!(th.bell||th.gong||wood);
+  const parts=th.bell?[[1,1],[2.76,.55],[5.4,.3]]:th.gong?[[1,1],[1.5,.6],[2.4,.45],[3.1,.3]]:[[1,1]];
+  parts.forEach(pt=>{
+    const o=AC.createOscillator(),g=AC.createGain();
+    o.type=wood?'square':(th.bell||th.gong)?'sine':(th.type||'square');o.frequency.value=f*pt[0];
+    if(th.vib){const l=AC.createOscillator(),lg=AC.createGain();l.frequency.value=7;lg.gain.value=f*.015;l.connect(lg);lg.connect(o.frequency);l.start(t0);l.stop(t0+d+.05)}
+    g.gain.setValueAtTime(pt[1],t0);
+    if(decay)g.gain.exponentialRampToValueAtTime(.001,t0+d);else{g.gain.setValueAtTime(pt[1],t0+Math.max(0,d-.03));g.gain.linearRampToValueAtTime(0,t0+d)}
+    o.connect(g);g.connect(COMP||AC.destination);o.start(t0);o.stop(t0+d+.05);
+  });
+}
+function snd(kind){
+  if(!S.sound||!AC)return;
+  try{const th=THEMES[S.snd]||THEMES['Classique'];(th[kind]||[]).forEach(n=>tone(n[0],n[1],n[2]||0,th,n[3]))}catch(e){}
+}
+function testSnd(){unlockAudio();snd('start');setTimeout(()=>snd('tick'),900);setTimeout(()=>snd('work'),1500);setTimeout(()=>snd('rest'),3200);setTimeout(()=>snd('end'),4600)}
+function buzz(p){try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
+async function wake(){try{if(navigator.wakeLock)WL=await navigator.wakeLock.request('screen')}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(R&&!document.hidden){wake();try{AC&&AC.resume()}catch(e){}}});
+/* ---------- chrono ---------- */
+function buildSteps(skipWarm,skipCool){
+  const st=[{k:'prep',row:-1,dur:5}];
+  SESS.rows.forEach((r,i)=>{if((skipWarm&&r.c===WARM)||(skipCool&&r.c===COOL))return;st.push({k:'work',row:i,dur:r.d});if(r.r>0)st.push({k:'rest',row:i,dur:r.r})});
+  return st;
+}
+function startRun(){
+  unlockAudio();wake();snd('start');
+  R={steps:buildSteps(false,false),i:0,end:0,paused:false,rem:0,last:-1,timer:null,desc:false,t0:Date.now(),lastSync:Date.now(),pausedMs:0,pauseStart:0,rounds:0,man:false,hid:0};
+  R.tot=R.steps.reduce((a,s)=>a+s.dur,0);
+  $('#run').className='prep';paintBg('prep');$('#app').classList.add('hide');closeModal();
+  go(0);R.timer=setInterval(tick,200);
+}
+const canFs=()=>{const e=document.documentElement;return !!(e.requestFullscreen||e.webkitRequestFullscreen)};
+const inFs=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
+function goFs(on){
+  try{
+    if(on){const e=document.documentElement,f=e.requestFullscreen||e.webkitRequestFullscreen,lock=()=>{try{const o=screen.orientation;o&&o.lock&&o.lock('landscape').catch(()=>{})}catch(x){}};
+      const p=f.call(e);if(p&&p.then)p.then(lock).catch(()=>{});else lock()}
+    else{if(inFs()){const f=document.exitFullscreen||document.webkitExitFullscreen;f&&f.call(document)}try{screen.orientation&&screen.orientation.unlock&&screen.orientation.unlock()}catch(x){}}
+  }catch(e){}
+}
+function toggleTv(){S.tv=!S.tv;save();if(canFs())goFs(S.tv);if(R)draw(true)}
+function toggleFs(){}
+function stopRun(){if(inFs())goFs(false);if(R){clearInterval(R.timer);R=null}try{WL&&WL.release()}catch(e){}WL=null;try{SIL&&SIL.pause()}catch(e){}$('#run').className='hide';$('#run').removeAttribute('style');paintBg('');$('#app').classList.remove('hide');render()}
+function go(i){
+  if(i>=R.steps.length){finish();return}
+  R.i=i;const s=R.steps[i],row=s.row>=0?SESS.rows[s.row]:null;R.end=Date.now()+s.dur*1000;R.last=-1;R.paused=false;R.man=!!(s.k==='work'&&row&&row.man);
+  if(s.k==='work'){snd('work');buzz(250)}else if(s.k==='rest'){snd('rest');buzz([120,80,120])}
+  draw(true);
+}
+function nextWork(from){for(let j=from;j<R.steps.length;j++)if(R.steps[j].k==='work')return j;return R.steps.length}
+function skip(){go(nextWork(R.i+1))}
+function prev(){
+  const s=R.steps[R.i],el=s.dur-(R.end-Date.now())/1000;let j=R.i;
+  if(s.k==='rest')j=R.i-1;else if(el<3||R.man){j=R.i-1;while(j>0&&R.steps[j].k!=='work')j--}
+  if(j<1)j=1;go(j);
+}
+function skipBlock(c){let j=R.i+1;while(j<R.steps.length&&!(R.steps[j].k==='work'&&SESS.rows[R.steps[j].row].c!==c))j++;go(j)}
+function pause(){
+  if(R.paused){R.end=Date.now()+R.rem;R.pausedMs+=Date.now()-R.pauseStart;R.paused=false}else{R.rem=R.end-Date.now();R.pauseStart=Date.now();R.paused=true}draw(false);
+}
+function tick(){
+  if(!R||R.paused)return;const left=R.end-Date.now(),sec=Math.ceil(left/1000);
+  if(Date.now()-R.lastSync>5000){R.lastSync=Date.now();histSync('run')}
+  if(sec!==R.last){R.last=sec;if(!R.man&&sec>=1&&sec<=3){snd('tick');buzz(40)}draw(false)}
+  if(left<=0&&!R.man)go(R.i+1);
+}
+function dn(x){let n=x.n;(x.m||'').split(' + ').forEach(it=>{if(!it)return;n=n.replace(new RegExp('\\s*\\(\\s*'+it.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\s*\\)','i'),'')});return n}
+function rowLines(ri,withMat){
+  const r=SESS.rows[ri],mt=x=>withMat&&x.m?' <span class="mt">('+esc(x.m)+')</span>':'',f=x=>(x.rp?x.rp+' × ':'')+esc(withMat?dn(x):x.n)+mt(x);
+  if(r.amrap)return r.amrap.map(x=>'<div class="pl">'+f(x)+'</div>').join('');
+  if(SESS.n===1||r.e.length===1)return '<div class="pl">'+f(r.e[0])+'</div>';
+  if(isAll(r))return '<div class="pl">Tous : '+f(r.e[0])+'</div>';
+  return r.e.map((x,p)=>'<div class="pl" style="color:'+PCOLS[p%4]+'">'+esc(SESS.names[p])+' : '+f(x)+'</div>').join('');
+}
+function progTxt(r){
+  if(!r)return '';
+  switch(r.c){
+    case 'Circuit':{const ci=SESS.info&&SESS.info.circuit,cr=SESS.rows.filter(x=>x.c==='Circuit'),loops=ci?ci.loops:Math.max(...cr.map(x=>x.loop||1)),st=ci?ci.st:cr.filter(x=>x.loop===1).length;return r.loop?'Boucle '+r.loop+'/'+loops+' - Tour '+r.rd+'/'+st:''}
+    case 'Tabata':return 'Bloc '+r.blk+'/'+r.nb+' - Série '+r.set+'/'+r.ns;
+    case 'EMOM':return 'Minute '+r.min+'/'+r.nm;
+    case 'Pyramide':return 'Palier '+r.lvl+'/'+r.nl+(r.ne>1?' - Exo '+r.ex+'/'+r.ne:'');
+    case 'Séries':return 'Exo '+r.ex+'/'+r.ne+' - Série '+r.set+'/'+r.ns;
+    default:return '';
+  }
+}
+function subLine(r){
+  switch(r.c){case 'Circuit':return r.loop?'Boucle '+r.loop+' · tour '+r.rd:'';case 'Pyramide':return 'Palier '+r.lvl+'/'+r.nl+' · '+r.val+' '+r.unit+(r.ne>1?' · exercice '+r.ex+'/'+r.ne:'');case 'Tabata':return 'Bloc '+r.blk+'/'+r.nb+' · série '+r.set+'/'+r.ns;case 'EMOM':return 'Minute '+r.min+'/'+r.nm+' · reste du temps = repos';case 'Séries':return 'Série '+r.set+'/'+r.ns+' · exercice '+r.ex+'/'+r.ne;case 'AMRAP':return 'Maximum de tours !';default:return ''}
+}
+function placeRun(){applyLayout()}
+function draw(full){
+  const s=R.steps[R.i];if(!s)return;
+  const left=R.paused?R.rem:R.end-Date.now(),sec=Math.max(0,Math.ceil(left/1000));
+  let after=0;for(let j=R.i+1;j<R.steps.length;j++)after+=R.steps[j].dur;
+  const glob=sec+after,done=R.tot-glob;
+  const row=s.row>=0?SESS.rows[s.row]:null,c=row?row.c:'',block=c===WARM||c===COOL;
+  const cls=s.k==='prep'?'prep':s.k==='rest'?'rest':c===WARM?'warm':c===COOL?'cool':'work';
+  const nw=nextWork(R.i+1),multi=SESS.n>1;
+  if(full||!$('#rTime')){
+    const run=$('#run');run.className=cls+(multi?' multi':'');paintBg(multi?'multi':cls);run.style.setProperty('--pcol',PHC[cls]);
+    let ex='',nxt='',hasNext=true;
+    if(s.k==='prep'){ex='Prêt ?';nxt=nw<R.steps.length?'<div class="nl">AU PROGRAMME</div><div class="nx">'+rowLines(R.steps[nw].row,true)+'</div>':''}
+    else if(s.k==='rest'){ex=nw<R.steps.length?'<div class="lab">PRÉPARE</div>'+rowLines(R.steps[nw].row,true):'<div class="pl">Fin de la séance</div>';hasNext=false}
+    else{
+      ex=rowLines(s.row,true);
+      let nx=-1;for(let j=nw;j<R.steps.length;j++){const st=R.steps[j];if(st.k==='work'&&st.row!==s.row){nx=st.row;break}}
+      nxt=nx>=0?'<div class="nl">ENSUITE</div><div class="nx">'+rowLines(nx,true)+'</div>':'<div class="nl">DERNIER EXERCICE</div>';
+    }
+    if(c==='AMRAP'&&s.k==='work')ex+='<div class="cnt"><button id="bM">−1</button><span style="font-size:1.4rem;font-weight:800">Tours : <span id="rRounds">'+R.rounds+'</span></span><button class="big" id="bP">+1 tour</button></div>';
+    const dn=s.k==='rest'?(nw<R.steps.length?R.steps[nw].row:-1):s.row;
+    let desc='';if(R.desc&&dn>=0){const dr=SESS.rows[dn],list=dr.amrap?dr.amrap:(isAll(dr)?[dr.e[0]]:dr.e);desc=list.map((x,p)=>'<b>'+(SESS.n>1&&!isAll(dr)&&!dr.amrap?esc(SESS.names[p])+' – ':'')+esc(x.n)+'</b><br>'+esc(guide(x.g||x.n).d||'Pas de description.')).join('<hr style="border:0;border-top:1px solid rgba(255,255,255,.25);margin:10px 0">')}
+    else if(R.desc)desc='Pas de description.';
+    const rotNow=!!S.tv&&innerHeight>innerWidth;
+    const mid=R.man?'<button class="wide" id="bDone">✔ Fait</button>':'<button id="bPause" aria-label="Pause">'+(R.paused?'▶':'⏸')+'</button>';
+    const phTxt=s.k==='prep'?'PRÉPARE-TOI':s.k==='rest'?'REPOS':PHASE[c]||'EFFORT';
+    run.innerHTML='<div class="top"><span id="rGlob"></span><span class="tb"><button class="tvb'+(S.tv?' on':'')+'" id="bTv">📺 TV</button>'+(rotNow?'<button class="tvb" id="bRot" aria-label="Inverser le sens">↻</button>':'')+'<button class="tvb" id="bQuit" aria-label="Quitter">✕<span class="qt"> Quitter</span></button></span></div>'+
+      '<div class="lf"><div id="rPhase"><span class="pp">'+phTxt+'</span></div><div id="rTime"></div><div class="prog"><i id="rProg"></i></div></div>'+
+      '<div class="rg"><div id="rEx">'+ex+'</div><hr class="sep"'+(hasNext?'':' style="display:none"')+'><div id="rNext"'+(hasNext?'':' style="display:none"')+'>'+nxt+'</div></div>'+
+      (R.desc?'<div id="rDesc">'+desc+'</div>':'')+
+      '<div class="ctl"><button id="bPrev" aria-label="Précédent">⏮</button>'+mid+'<button id="bSkip" aria-label="Passer">⏭</button><button id="bDesc" aria-label="Description"'+(R.desc?' style="background:rgba(255,255,255,.45)"':'')+'>ℹ︎</button>'+(block?'<button class="txt" id="bBlock">Passer '+(c===WARM?'l\'échauffement':'le retour au calme')+'</button>':'')+'</div>';
+    $('#bTv').onclick=toggleTv;
+    if($('#bRot'))$('#bRot').onclick=()=>{S.rotDir=S.rotDir===-1?1:-1;save();applyLayout()};
+    $('#bQuit').onclick=()=>askConfirm('Arrêter la séance ?',()=>{histSync('quit');stopRun()},'Oui, arrêter','Continuer');
+    $('#bPrev').onclick=prev;$('#bSkip').onclick=skip;
+    if($('#bPause'))$('#bPause').onclick=pause;if($('#bDone'))$('#bDone').onclick=()=>go(R.i+1);
+    $('#bDesc').onclick=()=>{R.desc=!R.desc;draw(true)};
+    if($('#rDesc'))$('#rDesc').onclick=()=>{R.desc=false;draw(true)};
+    if($('#bBlock'))$('#bBlock').onclick=()=>skipBlock(c);
+    if($('#bP'))$('#bP').onclick=()=>{R.rounds++;$('#rRounds').textContent=R.rounds;snd('plus');buzz(30)};
+    if($('#bM'))$('#bM').onclick=()=>{R.rounds=Math.max(0,R.rounds-1);$('#rRounds').textContent=R.rounds};
+    $('#rTime').textContent=s.k==='prep'?sec:(R.man?(row.e[0].rp||'')+' ×':(sec>=60?fmt(sec):sec));
+    applyLayout();
+  }
+  const pt=progTxt(row);
+  $('#rTime').textContent=s.k==='prep'?sec:(R.man?(row.e[0].rp||'')+' ×':(sec>=60?fmt(sec):sec));
+  $('#rGlob').innerHTML='Reste '+fmt(glob)+(pt?'<span class="sl"> · '+esc(pt)+'</span>':'');
+  $('#rProg').style.width=Math.min(100,Math.max(0,done/R.tot*100))+'%';
+  const bp=$('#bPause');if(bp)bp.textContent=R.paused?'▶':'⏸';
+  fitTime();
+}
+function finish(){
+  clearInterval(R.timer);snd('end');buzz([200,100,200,100,400]);
+  try{WL&&WL.release()}catch(e){}
+  histSync('end');const hid=R.hid,rounds=R.rounds,done=(HIST.find(x=>x.id===hid)||{}).done||R.tot;
+  $('#run').className='end';paintBg('end');
+  $('#run').innerHTML='<div style="margin:auto;text-align:center;width:100%;max-width:420px"><div style="font-size:4rem">🎉</div><h1>Séance terminée !</h1><p class="mu">Durée : '+fmtMin(done)+(rounds?' · '+rounds+' tours':'')+'</p><p class="mu" style="margin-bottom:0">Ton ressenti ?</p><div class="stars">'+[1,2,3,4,5].map(n=>'<button data-star="'+n+'">★</button>').join('')+'</div><button class="btn sec" style="margin-bottom:10px" id="bFav">⭐ Enregistrer cette séance</button><button class="btn" id="bEnd">Retour</button></div>';
+  document.querySelectorAll('[data-star]').forEach(b=>b.onclick=()=>{const n=+b.dataset.star,x=HIST.find(h=>h.id===hid);if(x){x.rating=n;saveHist()}document.querySelectorAll('[data-star]').forEach(o=>o.classList.toggle('on',+o.dataset.star<=n))});
+  $('#bFav').onclick=()=>{stopRun();askSave()};$('#bEnd').onclick=stopRun;
+}
+window.addEventListener('pagehide',()=>{if(R)histSync('run')});
+document.addEventListener('visibilitychange',()=>{if(R&&document.hidden)histSync('run')});
+load();render();
+window.__app={generate,get S(){return S},set S(v){S=v;inval()},get SESS(){return SESS},set SESS(v){SESS=v},get FAV(){return FAV},get HIST(){return HIST},rowConflicts,total,buildSteps,mergeSettings,guide,catList,catsOf,eligible,inval,isAll,matQ,ix,coolRows,histStats};
+})();
+</script><script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
+</body></html>

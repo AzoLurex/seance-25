@@ -1,0 +1,56 @@
+MA SÉANCE DE SPORT - VERSION « VRAIE APPLI » (PWA)
+=================================================
+
+Contenu du dossier
+  index.html              l'application
+  manifest.webmanifest    nom, couleurs et icônes de l'appli
+  sw.js                   permet le fonctionnement sans connexion
+  icons/                  icônes (écran d'accueil)
+
+IMPORTANT : une appli installable doit être servie en ligne (adresse en https://).
+Ouvrir index.html directement depuis les fichiers du téléphone ne permet PAS l'installation.
+
+1) METTRE LES FICHIERS EN LIGNE (gratuit, 5 minutes)
+
+  Option A - GitHub Pages (stable, sans limite de durée)
+    1. Crée un compte sur github.com puis un nouveau dépôt public (ex. « ma-seance »).
+    2. « Add file > Upload files » : envoie TOUT le contenu de ce dossier
+       (index.html, manifest.webmanifest, sw.js et le dossier icons).
+    3. Settings > Pages > « Deploy from a branch » > branche main, dossier / (root) > Save.
+    4. Au bout d'une minute, l'adresse est : https://TON-PSEUDO.github.io/ma-seance/
+
+  Option B - Netlify (le plus rapide)
+    1. Va sur app.netlify.com/drop, glisse le DOSSIER entier.
+    2. Crée un compte gratuit pour que le site reste en ligne.
+
+2) INSTALLER SUR LE TÉLÉPHONE
+
+  iPhone / iPad (obligatoirement avec Safari)
+    Ouvre l'adresse dans Safari > bouton Partager > « Sur l'écran d'accueil » > Ajouter.
+    L'appli s'ouvre ensuite en plein écran, avec son icône.
+
+  Android (Chrome)
+    Ouvre l'adresse dans Chrome > menu (3 points) > « Installer l'application »
+    (ou « Ajouter à l'écran d'accueil »).
+
+3) À SAVOIR
+  - Tes données (réglages, favoris, historique, exercices perso) restent sur le téléphone.
+    L'appli installée et la page ouverte dans le navigateur ont chacune leurs données :
+    utilise Réglages > « Sauvegarde / restauration » pour les transférer.
+  - Mise à jour : remplace index.html sur GitHub/Netlify, puis change la ligne
+    « const VERSION » dans sw.js (ex. v5). Tes données ne sont pas touchées.
+    Sur le téléphone, ferme puis rouvre l'appli (une ou deux fois) pour recevoir la nouvelle version.
+  - Fonctionne sans connexion après la première ouverture en ligne.
+  - Le lien est public mais ne contient aucune donnée personnelle.
+
+4) (OPTIONNEL) FICHIER ANDROID .APK
+  Sur pwabuilder.com, saisis l'adresse de ton appli en ligne : le site génère un paquet Android.
+  Ce n'est pas nécessaire : l'installation depuis Chrome donne le même résultat.
+
+5) MODE TV / GRAND ÉCRAN
+  Pendant une séance, le bouton « 📺 TV » (à côté de « Quitter ») force l'affichage paysage :
+  - Android / ordinateur : passage en plein écran et verrouillage de l'orientation en paysage.
+  - iPhone / iPad : Safari interdit de verrouiller l'orientation. L'affichage est alors tourné de 90°
+    pour être en paysage ; tourne le téléphone pour le lire (le bouton ↻ inverse le sens).
+  Quand le téléphone est tourné en paysage (ou sur un écran large), cet affichage s'active tout seul.
+  L'appli installée n'est plus verrouillée en portrait : elle suit la rotation du téléphone.
